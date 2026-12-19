@@ -1,0 +1,147 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# Manyworld — Flagship 75-Citizen Founding Town (Semantics 29: Living Civilization v1)
+#
+# Starts with 1 founding town (Foundersburg, 75 citizens) equipped with:
+# - Typed urban buildings (housing, workplaces, retail, hospitals, universities,
+#   courthouses, media houses, transit hubs) + automatic street-grid ring expansion
+# - Hospital-mortality causal coupling + dynamic post-genesis universities & scholarships
+# - Multi-city chartering (`charter_city`) and inter-city trade/migration corridors (`build_corridor`)
+# - Courts, investigative newsroom, legislature/elections, stock exchange, VC, families
+# - Mixed-intelligence cognition tiers (`local` Ollama, `flash` DeepSeek, `premium` OpenAI)
+# - External citizen immigration via MCP / REST / invite codes (`manyworld invite` & `manyworld join`)
+#
+# Safe default: provider-free scripted fallback (`manyworld up`).
+# Local Ollama: `manyworld up --models local`
+# Mixed IQ lab: `manyworld up --models mixed --model-mode cohort`
+extends: base.yaml
+
+kernel_version: 2
+engine_semantics_version: 29
+
+population:
+  size: 75
+  baseline_citizens_core: true
+
+political_model:
+  enabled: true
+  actor_bound_authorization: true
+  house_seats: 6
+  senate_seats: 3
+  house_election_interval_ticks: 180
+  executive_election_interval_ticks: 360
+  lobbying_disclosure_delay_ticks: 5
+
+living_world:
+  enabled: true
+  core_agents: 110
+  promotion_interval_ticks: 30
+  require_trade_contract: true
+  fx_market_maker_inventory: 100000000
+  migration_wage_gain_bps: 1000
+  career_migration_enabled: true
+  trade_transit_ticks: 3
+  city_charter_cost_cents: 250000
+  corridor_cost_cents: 150000
+  regions:
+    - key: foundersburg
+      name: Foundersburg
+      currency: NSD
+      population: 75
+      specialization: [services, technology, healthcare, education]
+      x: 0.30
+      y: 0.45
+      legal_ruleset: northstar-us-inspired-1.0
+      rate_ppm: 1000000
+
+city:
+  enabled: true
+  residential_districts_per_region: 4
+  business_permits:
+    required: false
+
+urban_development:
+  enabled: true
+
+banks:
+  count: 2
+  names: ["Founders First Bank", "Civic Mutual Bank"]
+  initial_reserve_ratio: 0.60
+  initial_equity_ratio: 0.15
+  reserve_requirement_bps: 1000
+
+firms:
+  count: 10
+  listed: 3
+  target_headcount: 4
+  pay_interval_ticks: 30
+
+health:
+  hospital: true
+  insurer: true
+  premium_cents: 3000
+  coverage_bps: 8000
+  premium_interval_ticks: 30
+  hospital_capital_cents: 3000000
+  insurer_capital_cents: 5000000
+
+lifecycle:
+  retirement_age: 65
+  medical_cost_cents: 5000
+  housing_cost_cents: 50000
+  population_mode: drift
+  birth_annual_prob: 0.08
+
+cognition:
+  enabled: true
+  duration_ticks: 7
+  flash_cost_cents: 5000
+  premium_cost_cents: 25000
+  study_cost_cents: 5000
+  premium_cap_fraction: 0.25
+  initial_distribution:
+    local: 0.50
+    flash: 0.35
+    premium: 0.15
+
+lod_minds:
+  enabled: true
+  review_interval_ticks: 14
+
+communications:
+  autonomous_scripted_enabled: true
+
+llm:
+  concurrency: 4
+  decision_max_tokens: 900
+  require_preflight_live: false
+  providers: {}
+  default_route: {provider: scripted, model: scripted}
+  tier_routes: {}
+  routes: {}
+
+external_gateway:
+  enabled: true
+  audience: manyworld
+  personal_token_days: 30
+  access_token_minutes: 15
+  refresh_token_days: 30
+  lease_seconds: 60
+  decision_seconds: 180
+  requests_per_minute: 600
+  scope_sets:
+    observer: [world.read]
+    commons: [commons.read, commons.write]
+    actor: [world.read, world.act, commons.read, commons.write]
+  public_join:
+    enabled: true
+    world_slug: foundersburg
+    world_name: Foundersburg — Living Civilization
+    tenant_id: local:foundersburg
+    seat_limit: 20
+    max_passports_per_owner: 5
+    local_claim_enabled: true
+    passport_db_path: data/control-plane/foundersburg-passports.db
+    claim_hours: 24
+
+checkpoint_every: 5
+speed_delay_s: 0.0

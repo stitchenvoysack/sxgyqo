@@ -1,0 +1,183 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# 30-day mixed live profile: OpenAI GPT-6.2-Sol (reasoning_effort: low) +
+# Local Ollama (Inkling 2 Mini) across all 17 living agent roles (zero scripted roles).
+#
+# Prerequisites:
+#   - OPENAI_API_KEY set in .env (or shell environment)
+#   - Local Ollama serving `inkling-2-mini:latest` on http://127.0.0.1:11435/v1
+#
+# Preflight both live providers before running:
+#   python run.py --config runs/mixed-openai-local-30d.yaml --preflight-live
+# Launch live dashboard + run:
+#   python run.py --config runs/mixed-openai-local-30d.yaml --approve-live-inference --serve --port 8011
+extends: flagship-unsealing.yaml
+
+budget:
+  cap_usd: 15.0
+  oracle_reserve_usd: 0.50
+  report_reserve_usd: 0.0
+  conversation_pairs: 2
+
+behavior:
+  # Wake every institutional role frequently enough to audit all 17 roles inside 30 days.
+  institutional_act_every: 5
+  portfolio_every: 3
+  career_every: 7
+
+firms:
+  count: 6
+  listed: 3
+  listed_across_regions: true
+  target_headcount: 3
+  default_wage_cents: 50000
+  wage_price_multiplier: 60
+  opening_capital_per_worker_cents: 30000
+  initial_capital_range_cents: [90000, 140000]
+  ipo_min_age_ticks: 10
+  workforce_recovery_activation_tick: 1
+  workforce_recovery_target_headcount: 3
+  workforce_recovery_operational_activation_tick: 1
+  workforce_recovery_batch_size: 2
+  service_sector_prompts: true
+  terminalize_stale_applications: true
+
+beliefs:
+  ground_civic_attention_numbers: true
+
+information:
+  public_event_details: true
+
+vc:
+  fund_cents: 1500000
+
+entrepreneurship:
+  preseed_raise_cents: 100000
+  preseed_pitch_delay_ticks: 5
+
+living_world:
+  enabled: true
+  core_agents: 12
+  promotion_interval_ticks: 30
+  require_trade_contract: true
+  fx_market_maker_inventory: 100000000
+  regions:
+    - key: northstar
+      name: Northstar Federation
+      currency: NSD
+      population: 35
+      specialization: [technology, services, finance]
+      x: 0.25
+      y: 0.35
+      legal_ruleset: northstar-us-inspired-1.0
+      rate_ppm: 1000000
+    - key: ironvale
+      name: Ironvale Union
+      currency: IVC
+      population: 11
+      specialization: [manufacturing, energy]
+      x: 0.72
+      y: 0.28
+      legal_ruleset: external-lite-1.0
+      rate_ppm: 750000
+    - key: suncoast
+      name: Suncoast Republic
+      currency: SCD
+      population: 11
+      specialization: [agriculture, logistics, tourism]
+      x: 0.55
+      y: 0.78
+      legal_ruleset: external-lite-1.0
+      rate_ppm: 1200000
+
+central_bank:
+  # Governor Vale meets on Days 10, 20, and 30 during a 30-day test.
+  meeting_interval_ticks: 10
+
+reports:
+  narrative_max_tokens: 1400
+  narrative_timeout_s: 90
+
+llm:
+  concurrency: 8
+  max_in_flight: 8
+  institutional_role_purposes: true
+  provider_retries: 2
+  rate_limit_backoff_s: [5, 15, 30]
+  # Keep generous output budgets so reasoning tokens on gpt-6.2-sol (low) and
+  # inkling-2-mini:latest (minimal) never truncate structured JSON responses.
+  persona_max_tokens: 1000
+  decision_max_tokens: 1800
+  founder_max_tokens: 2400
+  memory_max_tokens: 800
+  reporter_max_tokens: 1400
+  newsroom_max_tokens: 1200
+  conversation_max_tokens: 800
+  providers:
+    openai:
+      kind: openai_compat
+      base_url: https://api.openai.com/v1
+      api_key_env: OPENAI_API_KEY
+      concurrency: 6
+      prompt_cache_mode: openai_key
+      timeout_s: 120
+      healthcheck_path: /models
+      preflight_max_tokens: 1024
+      max_tokens_field: max_completion_tokens
+      send_temperature: false
+      request_defaults:
+        stream: false
+        reasoning_effort: low
+    ollama_local:
+      kind: openai_compat
+      base_url: http://127.0.0.1:11435/v1
+      auth: none
+      concurrency: 1
+      prompt_cache_mode: "off"
+      timeout_s: 600
+      healthcheck_path: /models
+      preflight_max_tokens: 1024
+      max_tokens_field: max_tokens
+      request_defaults:
+        stream: false
+        temperature: 0.2
+        reasoning_effort: minimal
+  # Route every living agent role and purpose to either OpenAI or local Ollama
+  # (explicitly overriding every inherited scripted route from v2-behavioral-rehearsal
+  # and disabling the inherited scripted decision_policy so routed_providers has zero scripted leak).
+  default_route: {provider: openai, model: "gpt-6.2-sol"}
+  decision_policy: null
+  routes:
+    # Citizens, founders, newsroom, civic clerks, end-of-run narrative, and high-frequency institutional seats -> OpenAI gpt-6.2-sol (low)
+    citizen:               {provider: openai, model: "gpt-6.2-sol"}
+    decision:              {provider: openai, model: "gpt-6.2-sol"}
+    founder:               {provider: openai, model: "gpt-6.2-sol"}
+    memory:                {provider: openai, model: "gpt-6.2-sol"}
+    conversation:          {provider: openai, model: "gpt-6.2-sol"}
+    permit_clerk:          {provider: openai, model: "gpt-6.2-sol"}
+    reporter:              {provider: openai, model: "gpt-6.2-sol"}
+    editor:                {provider: openai, model: "gpt-6.2-sol"}
+    newsroom:              {provider: openai, model: "gpt-6.2-sol"}
+    central_banker:        {provider: openai, model: "gpt-6.2-sol"}
+    vc_partner:            {provider: openai, model: "gpt-6.2-sol"}
+    exchange:              {provider: openai, model: "gpt-6.2-sol"}
+    gov_official:          {provider: openai, model: "gpt-6.2-sol"}
+    legislator_house:      {provider: openai, model: "gpt-6.2-sol"}
+    legislator_senate:     {provider: openai, model: "gpt-6.2-sol"}
+    regulator:             {provider: openai, model: "gpt-6.2-sol"}
+    competition_regulator: {provider: openai, model: "gpt-6.2-sol"}
+    labor_regulator:       {provider: openai, model: "gpt-6.2-sol"}
+    executive:             {provider: openai, model: "gpt-6.2-sol"}
+    lobbyist:              {provider: openai, model: "gpt-6.2-sol"}
+    oracle:                {provider: openai, model: "gpt-6.2-sol"}
+    report_narrative:      {provider: openai, model: "gpt-6.2-sol"}
+    # Local Inkling 2 Mini handles bank credit officers, legal counsel, and arrival personas ($0.00)
+    credit_officer:        {provider: ollama_local, model: "inkling-2-mini:latest"}
+    lawyer:                {provider: ollama_local, model: "inkling-2-mini:latest"}
+    persona:               {provider: ollama_local, model: "inkling-2-mini:latest"}
+  pricing:
+    "gpt-6.2-sol":           {in: 2.00, out: 10.00, cache: 0.10}
+    "inkling-2-mini:latest": {in: 0.0, out: 0.0, cache: 0.0}
+
+checkpoint_every: 10
+checkpoint_keep_last: 4
+speed_delay_s: 0.0

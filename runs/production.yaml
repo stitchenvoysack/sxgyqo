@@ -1,0 +1,61 @@
+# PRD production profile. Every model-eligible call is contractually routed to
+# live MiniMax M3; validation fails closed if any route drifts from that pair.
+extends: base.yaml
+
+population:
+  # Genesis adds engine-owned institutional and health-economy actors. 63 sampled
+  # citizens therefore yields exactly 100 living agents under maintained semantics 7.
+  size: 63
+
+# Production inference is throughput-limited by the provider plans. Spend is
+# still recorded, but the governor does not degrade or pause on a dollar limit.
+budget:
+  cap_usd: null
+
+reports:
+  # MiniMax-M3 completion usage includes private reasoning before the public
+  # JSON narrative, so leave enough room for the bounded report contract.
+  narrative_max_tokens: 1600
+
+llm:
+  # Safe for the Token Plan's documented 3-4 concurrent-agent entry tier.
+  concurrency: 3
+  provider_retries: 1
+  # A paid live decision and its repair both exhausted 2,400 reasoning tokens
+  # without reaching the required JSON envelope.
+  decision_max_tokens: 16384
+  # Founder prompts need room beyond M3's private reasoning: a paid live call
+  # exhausted 4,096 tokens twice without reaching the required JSON envelope.
+  founder_max_tokens: 16384
+  # Weekly memory rollups also include private reasoning in this ceiling.
+  memory_max_tokens: 16384
+  reporter_max_tokens: 1600
+  newsroom_max_tokens: 1200
+  conversation_max_tokens: 16384
+  providers:
+    minimax:
+      kind: openai_compat
+      # Token Plan keys (sk-cp-*) use the standard international OpenAI-compatible URL.
+      base_url: https://api.minimax.io/v1
+      api_key_env: MINIMAX_API_KEY
+      prompt_cache_mode: provider_automatic
+      timeout_s: 180
+      healthcheck_path: /models
+      preflight_max_tokens: 16384
+      max_tokens_field: max_completion_tokens
+      request_defaults:
+        reasoning_split: true
+        # M3 may spend most of a 700-token ceiling on reasoning and truncate
+        # before emitting its JSON action envelope.
+        max_completion_tokens: 4096
+  route_contract: {provider: minimax, model: MiniMax-M3}
+  default_route: {provider: minimax, model: MiniMax-M3}
+  routes:
+    citizen:        {provider: minimax, model: MiniMax-M3}
+    founder:        {provider: minimax, model: MiniMax-M3}
+    central_banker: {provider: minimax, model: MiniMax-M3}
+    credit_officer: {provider: minimax, model: MiniMax-M3}
+    reporter:       {provider: minimax, model: MiniMax-M3}
+    editor:         {provider: minimax, model: MiniMax-M3}
+    vc_partner:     {provider: minimax, model: MiniMax-M3}
+    oracle:         {provider: minimax, model: MiniMax-M3}

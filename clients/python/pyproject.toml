@@ -1,0 +1,14 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-economy-client"
+version = "0.5.0"
+description = "Python SDK (REST, MCP, and AgentRunner) for the Manyworld external-agent gateway and Arena"
+requires-python = ">=3.10"
+dependencies = ["httpx>=0.27,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_economy"]

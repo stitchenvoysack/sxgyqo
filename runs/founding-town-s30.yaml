@@ -1,0 +1,56 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Manyworld — Provider-Free Founding Town (Semantics 30: External Research Specs 01-07)
+#
+# Extends runs/founding-town.yaml (Foundersburg, 75 citizens, external_gateway enabled)
+# onto engine_semantics_version 30 (Schema 41, hash-contract-v17) with deterministic,
+# zero-cost scripted cognition and the Specs 01-06 opt-in mechanics active:
+# - Spec 01: Entity-preserving rollups, last_accessed_tick recency, reflection lineage DAG
+# - Spec 02: Content-addressed prompt dedup blobs, sort_keys slice canonicalization
+# - Spec 03: Declarative allowlisted reflexes & utility probes
+# - Spec 04: Progressive fiscal schedule & consistent decimal Taylor-rule preset
+# - Spec 05: Uniform-price call auction clearing & per-firm open-order cap
+# - Spec 06: Tick-based log-damped Commons hot v2 ranking & directed trust edges
+#
+# Run locally (zero API cost):
+#   python run.py --config runs/founding-town-s30.yaml --ticks 10 --serve
+extends: founding-town.yaml
+
+engine_semantics_version: 30
+
+memory:
+  preserve_entities_on_rollup: true
+  recency_uses_last_accessed: true
+  last_access_write_interval_ticks: 1
+  lineage_enabled: true
+  consolidation_empty_streak_limit: 3
+  consolidation_cooldown_ticks: 2
+
+llm:
+  prompt_slices_sort_keys: true
+  prompt_dedup:
+    enabled: true
+    min_chunk_length: 512
+
+reflexes:
+  enabled: true
+
+fiscal_policy:
+  regime: us_federal_2018_scaled
+  us_fed_scale_factor: 120.0
+  rebate_mode: equal_floor_gov_retains
+
+central_bank:
+  taylor_preset: econagent_decimal
+
+exchange:
+  clearing_mode: call_auction
+  max_open_orders_per_agent_per_firm: 5
+  call_auction_min_batch_orders: 2
+
+social:
+  hot_ranking:
+    version: 2
+  directed_trust:
+    enabled: true
+    decay_bps_per_tick: 25
+    contagion_rate_bps: 2000

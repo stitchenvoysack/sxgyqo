@@ -1,0 +1,84 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# Manyworld — Venice AI DeepSeek V4.1 Flash Uncensored Living Civilization Profile
+#
+# Extends runs/founding-town.yaml (Foundersburg, Semantics 29 Living Civilization)
+# and routes all live agent, institutional, newsroom, and conversation decisions
+# through Venice AI's OpenAI-compatible API using `deepseek-v4-1-flash-uncensored`.
+#
+# Setup:
+#   Add `VENICE_API_KEY=...` to your local `.env` (from venice.ai/settings/api).
+#
+# Run:
+#   python -m arena up --config runs/venice-deepseek-uncensored.yaml --models venice --port 8091
+#   python run.py --config runs/venice-deepseek-uncensored.yaml --ticks 30 --serve --approve-live-inference
+extends: founding-town.yaml
+
+budget:
+  cap_usd: 15.0
+  oracle_reserve_usd: 1.5
+  report_reserve_usd: 0.25
+  conversation_pairs: 2
+  thresholds: [0.60, 0.80, 0.95]
+
+conversations:
+  turns: 2
+
+behavior:
+  act_every: 4
+  institutional_act_every: 3
+
+central_bank:
+  meeting_interval_ticks: 10
+
+lod_minds:
+  enabled: true
+  review_interval_ticks: 14
+
+cognition:
+  duration_ticks: 3650
+
+political_model:
+  house_election_interval_ticks: 30
+  executive_election_interval_ticks: 60
+
+firms:
+  sector_output_per_worker:
+    food: 8
+
+llm:
+  concurrency: 8
+  max_in_flight: 8
+  provider_retries: 2
+  institutional_role_purposes: true
+  decision_max_tokens: 2400
+  conversation_max_tokens: 1000
+  reporter_max_tokens: 1800
+  newsroom_max_tokens: 1600
+  persona_max_tokens: 1200
+  memory_max_tokens: 1000
+  require_preflight_live: false
+  providers:
+    venice:
+      kind: openai_compat
+      base_url: https://api.venice.ai/api/v1
+      api_key_env: VENICE_API_KEY
+      prompt_cache_mode: provider_automatic
+      timeout_s: 180
+      healthcheck_path: /models
+      request_defaults:
+        stream: false
+        temperature: 0.2
+        reasoning_effort: low
+        venice_parameters:
+          include_venice_system_prompt: false
+  default_route: {provider: venice, model: deepseek-v4-1-flash-uncensored}
+  tier_routes:
+    local:   {provider: venice, model: deepseek-v4-1-flash-uncensored}
+    flash:   {provider: venice, model: deepseek-v4-1-flash-uncensored}
+    premium: {provider: venice, model: deepseek-v4-1-flash-uncensored}
+  routes: {}
+  pricing:
+    "deepseek-v4-1-flash-uncensored": {in: 0.33, out: 1.32, cache: 0.00825}
+
+checkpoint_every: 10
+speed_delay_s: 0.0

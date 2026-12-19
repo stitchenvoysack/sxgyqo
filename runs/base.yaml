@@ -1,0 +1,170 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# Agent Economy — default world configuration (reproducibility = this file + seed + code version)
+seed: 42
+engine_semantics_version: 7       # strict credit/lifecycle/region contracts; older runs keep their version
+personal_names: {version: 1, activation_tick: 0}
+
+legal:
+  enabled: true
+  ruleset: northstar-us-inspired-1.0
+  response_ticks: 14
+  max_damages_cents: 10000000000
+
+information:
+  citizen_bank_visibility: public_status  # citizens see public status, never private reserve ratios
+  daily_news_required: true               # every outlet publishes a same-day, event-grounded brief
+
+information_economy:
+  enabled: true
+  base_reach: 0.15
+  diffusion_window_ticks: 30
+
+political_model:
+  enabled: true
+  actor_bound_authorization: true  # fresh runs never trust action-supplied political delegation
+  house_seats: 12
+  senate_seats: 6
+  house_election_interval_ticks: 180
+  executive_election_interval_ticks: 360
+  lobbying_disclosure_delay_ticks: 5
+
+beliefs:
+  audit_history: true
+  enforce_reserved_ranges: true
+  model_grounding_from_tick: 0
+  model_max_reserved_step: 0.05
+  # New runs keep the current bank's trust and reserved baselines visible.
+  # Stored configs without this opt-in retain their original prompt ordering.
+  prioritize_reserved_belief_context: true
+
+population:
+  # Persisted semantics-7 opt-in: baseline citizens remain fully active unless
+  # the optional R19 living-world core/periphery mode is explicitly enabled.
+  # Missing stays on the historical semantics-7 tier contract for exact replay.
+  baseline_citizens_core: true
+  size: 70                      # citizens (staff + founders come on top → ~100 agents)
+
+banks:
+  count: 2
+  names: ["First Bank", "Union Bank"]
+  initial_reserve_ratio: 0.6    # reserves endowed at genesis as a fraction of deposits
+  reserve_requirement_bps: 1000 # 10% — below this the liquidity sweep triggers support
+  risk_policy:
+    min_rate_bps: 300
+    max_rate_bps: 3000
+    default_rate_bps: 900
+
+firms:
+  count: 12
+  listed: 3                     # firms floated on the exchange at genesis
+  target_headcount: 3
+  pay_interval_ticks: 30
+
+exchange:
+  circuit_breaker_drop: 0.20    # halt a symbol −20% intraday (TECH-SPEC §9; comment out to disable)
+
+central_bank:
+  neutral_rate_bps: 500
+  max_step_bps: 50              # Taylor-rule guardrails: ±50bps per move
+  min_rate_bps: 0
+  max_rate_bps: 2000
+  target_inflation: 0.02
+  natural_unemployment: 0.05
+
+lifecycle:
+  retirement_age: 65
+  medical_cost_cents: 5000
+  housing_cost_cents: 75000      # arrival move-in/rent charge, conserved via sys:housing
+  population_mode: stable        # each death schedules a replacement arrival
+
+# ── P1 R12: fiscal layer. Remove this section to run a government-free world. ──
+government:
+  tax_rate_bps: 1500             # 15% flat income tax withheld from wages
+  unemployment_benefit_cents: 120000
+  benefit_interval_ticks: 30
+  election_interval_ticks: 180   # a vote every ~6 sim-months shifts policy in steps
+  tax_step_bps: 300
+  benefit_step_cents: 40000
+  min_tax_bps: 500
+  max_tax_bps: 3000
+  min_benefit_cents: 0
+  max_benefit_cents: 400000
+
+# ── P1 R13: venture capital. The partner's checking account is the fund. ──
+vc:
+  fund_cents: 10000000           # $100k of dry powder at genesis
+
+# ── P1 R17: health economy. Remove to fall back to the sys:medical sink. ──
+health:
+  hospital: true                 # medical spending becomes hospital revenue
+  insurer: true                  # premium-funded coverage of medical bills
+  premium_cents: 3000            # per 30 ticks
+  coverage_bps: 8000             # insurer pays 80% of bills while it stays liquid
+  premium_interval_ticks: 30
+  hospital_capital_cents: 3000000
+  insurer_capital_cents: 5000000
+
+behavior:
+  act_every: 3                  # citizen base cadence (ticks between wakeups)
+  run_threshold: 0.35           # trust below this → move deposits (the bank-run channel)
+  event_wake_importance: 2.0
+
+conversations:
+  turns: 3
+
+budget:
+  cap_usd: 200.0                # hard cap — never exceeded (PRD R7)
+  oracle_reserve_usd: 10.0      # carve-out so questions never starve the world
+  report_reserve_usd: 0.25      # operational end-report prose; never changes world cadence
+  oracle_plan_in_reserve: true  # planner + answer share the Oracle carve-out
+  conversation_pairs: 15        # evening pairs at governor level 0
+  thresholds: [0.60, 0.80, 0.95]
+
+oracle:
+  default_horizon_ticks: 30
+  max_horizon_ticks: 365
+  strict_resolution_rules: true
+
+reports:
+  narrative_max_tokens: 600
+  narrative_timeout_s: 45
+
+# ── LLM routing: explicit offline/test profile (free and deterministic). ──
+# To use real models, define providers and point roles at them, e.g.:
+#   providers:
+#     minimax: {kind: openai_compat, base_url: "https://api.minimax.io/v1", api_key_env: MINIMAX_API_KEY}
+#     kimi:    {kind: openai_compat, base_url: "https://api.kimi.com/coding/v1", api_key_env: KIMI_API_KEY}
+#     anthropic: {kind: anthropic, api_key_env: ANTHROPIC_API_KEY}
+#     claude_cli: {kind: cli, command: claude}          # Oracle/dev ONLY (enforced in code)
+#   routes:
+#     citizen:        {provider: minimax, model: MiniMax-M3}
+#     founder:        {provider: minimax, model: MiniMax-M3}
+#     conversation:   {provider: minimax, model: MiniMax-M3}
+#     memory:         {provider: minimax, model: MiniMax-M3}
+#     central_banker: {provider: kimi, model: kimi-for-coding}
+#     credit_officer: {provider: kimi, model: kimi-for-coding}
+#     editor:         {provider: kimi, model: kimi-for-coding}
+#     oracle:         {provider: kimi, model: kimi-for-coding}
+llm:
+  concurrency: 8
+  decision_max_tokens: 900       # reasoning models need room to finish the JSON envelope
+  default_route: {provider: scripted, model: scripted}
+  routes: {}
+
+checkpoint_every: 10
+checkpoint_dir: data/checkpoints
+speed_delay_s: 0.0
+
+outlets:
+  - {id: 1, name: "The Ledger",       slant: "pro-market-sensational"}
+  - {id: 2, name: "Commons Dispatch", slant: "cautious-pro-labor"}
+
+# ── scheduled shocks (also fireable live from the dashboard) ──
+shocks: []
+# examples:
+#  - {kind: rumor, trigger: shock, trigger_params: {tick: 20}, params: {bank_id: 1, n_agents: 12}}
+#  - {kind: oil, trigger: trend, trigger_params: {start: 30}, duration_ticks: 10, params: {multiplier: 1.6}}
+#  - {kind: policy_rate, trigger: conditional, trigger_params: {metric: unemployment, op: ">", threshold: 0.08},
+#     params: {rate_bps: 300}}
+#  - {kind: epidemic, trigger: trend, trigger_params: {start: 40}, duration_ticks: 25,
+#     params: {multiplier: 6.0}}   # illness hazard ×6 for 25 ticks, then subsides

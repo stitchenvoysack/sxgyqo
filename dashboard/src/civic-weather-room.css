@@ -1,0 +1,3552 @@
+:root {
+  --civic-navy: #12233f;
+  --civic-cobalt: #2457d6;
+  --civic-vermilion: #e44732;
+  --civic-warning: #705c00;
+  --civic-chartreuse: #b7d64a;
+  --civic-cyan: #48aeb0;
+  --civic-paper: #eef2f0;
+  --civic-white: #fafcfa;
+  --civic-ink: #263a53;
+  --civic-muted: #586878;
+  --civic-rule: #c8d0d3;
+  --civic-font-display: "Bahnschrift SemiCondensed", "Arial Narrow", sans-serif;
+  --civic-font-body: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --civic-font-label: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  background: var(--civic-paper);
+  color: var(--civic-ink);
+  font-family: var(--civic-font-body);
+}
+
+.civic-observatory {
+  color-scheme: light;
+}
+
+.civic-city--world-os {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  background: var(--civic-paper);
+  color: var(--civic-ink);
+}
+
+body::before {
+  background: var(--civic-paper);
+}
+
+:focus-visible {
+  outline-color: var(--civic-cobalt);
+  outline-offset: 3px;
+}
+
+.civic-city {
+  /*
+   * ONE source of truth for the evidence lens footprint, because the map field
+   * and the lens are two absolutely-positioned boxes that have to agree on where
+   * the atlas ends. They used to carry the number twice, by hand: the field
+   * reserved 300px while the lens occupied 340px of width plus an 18px gutter,
+   * so the panel was laid over the last 58px of the map it describes -- the
+   * right edge of Signal Ward and the tail of the "N of N residents visible"
+   * pill went under it. Derived from these two values the reserve is exact by
+   * construction, and the responsive step below only has to restate the width.
+   */
+  --civic-lens-w: 340px;
+  --civic-lens-gutter: 18px;
+  --civic-lens-reserve: calc(var(--civic-lens-w) + var(--civic-lens-gutter) * 2);
+
+  grid-column: 1 / -1;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--civic-navy);
+  border-radius: 12px;
+  background: var(--civic-white);
+  color: var(--civic-ink);
+}
+
+.civic-city button,
+.civic-city input {
+  font: inherit;
+}
+
+.civic-city button {
+  cursor: pointer;
+}
+
+.civic-city button:disabled {
+  cursor: not-allowed;
+  opacity: .38;
+}
+
+.civic-city__mast {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(360px, .65fr);
+  min-height: 142px;
+  border-bottom: 1px solid var(--civic-navy);
+  background: var(--civic-white);
+}
+
+.civic-city__heading {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.45rem clamp(1.2rem, 3vw, 2.4rem);
+  background: var(--civic-navy);
+  clip-path: polygon(0 0, 95% 0, 100% 50%, 95% 100%, 0 100%);
+  color: var(--civic-white);
+}
+
+.civic-city__heading > p:first-child {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  margin: 0;
+  color: var(--civic-chartreuse);
+  font: 700 .66rem/1 var(--civic-font-label);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.civic-city__heading > p:first-child span {
+  padding-left: .7rem;
+  border-left: 1px solid rgba(250, 252, 250, .32);
+  color: #d5dcde;
+  font-weight: 520;
+}
+
+.civic-city__heading h2 {
+  margin: .5rem 0 .25rem;
+  color: var(--civic-white);
+  font: 620 clamp(2.1rem, 4.1vw, 4.5rem)/.88 var(--civic-font-display);
+  letter-spacing: -.035em;
+}
+
+.civic-city__lede {
+  max-width: 62ch;
+  margin: .35rem 0 0;
+  color: #d9e1e3;
+  font-size: clamp(.78rem, 1vw, .93rem);
+  line-height: 1.5;
+}
+
+.civic-city__run-state {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: center;
+  gap: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 1rem 1.2rem 1rem 2rem;
+}
+
+.civic-city__run-state > div {
+  min-width: 0;
+  padding: .55rem .8rem;
+  border-bottom: 1px solid var(--civic-rule);
+}
+
+.civic-city__run-state > div:last-child {
+  grid-column: 1 / -1;
+  border-bottom: 0;
+}
+
+.civic-city__run-state dt,
+.civic-city__facts dt,
+.civic-city__record dt,
+.civic-city__instruments dt {
+  color: var(--civic-muted);
+  font: 650 .625rem/1.2 var(--civic-font-label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.civic-city__run-state dd {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: .45rem;
+  margin: .26rem 0 0;
+  overflow: hidden;
+  color: var(--civic-navy);
+  font-size: .74rem;
+  font-weight: 690;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.civic-city__run-state i {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border: 1px solid var(--civic-muted);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.civic-city__run-state i.is-live {
+  border-color: #748d17;
+  background: var(--civic-chartreuse);
+  box-shadow: 0 0 0 4px rgba(183, 214, 74, .18);
+}
+
+.civic-city__run-state i.is-offline {
+  border-color: #a12d1d;
+  background: var(--civic-vermilion);
+}
+
+.civic-city__controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(180px, 260px) auto;
+  align-items: stretch;
+  min-height: 62px;
+  border-bottom: 1px solid var(--civic-navy);
+  background: #e5eae8;
+}
+
+.civic-city__population {
+  display: flex;
+  min-width: 290px;
+  flex-direction: column;
+  justify-content: center;
+  gap: .28rem;
+  border-left: 1px solid var(--civic-rule);
+  background: #f3f6f4;
+  padding: .42rem .58rem;
+}
+
+.civic-city__population > span {
+  color: var(--civic-muted);
+  font: 650 .56rem var(--civic-font-label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.civic-city__population > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--civic-navy);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.civic-city__population button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  border: 0;
+  border-right: 1px solid var(--civic-navy);
+  background: var(--civic-white);
+  color: #52647a;
+  padding: .34rem .42rem;
+  font: 650 .59rem var(--civic-font-label);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.civic-city__population button:last-child {
+  border-right: 0;
+}
+
+.civic-city__population button:hover,
+.civic-city__population button[aria-pressed="true"] {
+  background: var(--civic-navy);
+  color: white;
+}
+
+.civic-city__population button b {
+  font-size: .52rem;
+  opacity: .72;
+}
+
+.civic-city__layers {
+  display: flex;
+  min-width: 0;
+  align-items: stretch;
+  overflow-x: auto;
+}
+
+.civic-city__layers button {
+  display: flex;
+  min-width: 82px;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  border: 0;
+  border-right: 1px solid var(--civic-rule);
+  background: transparent;
+  color: #52647a;
+  padding: 0 .8rem;
+  font-size: .68rem;
+  font-weight: 680;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.civic-city__layers button:hover {
+  background: #f3f6f4;
+  color: var(--civic-navy);
+}
+
+.civic-city__layers button.is-active {
+  background: var(--civic-cobalt);
+  color: white;
+}
+
+.civic-city__layers button b {
+  font: 600 .625rem var(--civic-font-label);
+  opacity: .75;
+}
+
+.civic-city--classic .civic-city__layers button b,
+.civic-city--observatory .civic-city__layers button b {
+  opacity: 1;
+}
+
+.civic-city__search {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: .22rem;
+  padding: .48rem .8rem;
+  border-left: 1px solid var(--civic-navy);
+  background: var(--civic-white);
+}
+
+.civic-city__search > span {
+  color: var(--civic-muted);
+  font: 650 .625rem var(--civic-font-label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.civic-city__search input {
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--civic-navy);
+  font-size: .75rem;
+}
+
+.civic-city__search input::placeholder {
+  color: #8b969f;
+}
+
+.civic-city__active-toggle {
+  display: flex;
+  min-width: 175px;
+  align-items: center;
+  gap: .55rem;
+  padding: 0 .9rem;
+  border-left: 1px solid var(--civic-rule);
+  background: var(--civic-white);
+  color: #4f6177;
+  font-size: .64rem;
+  font-weight: 650;
+}
+
+.civic-city__active-toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--civic-cobalt);
+}
+
+.civic-city__workfield {
+  position: relative;
+  display: block;
+  min-height: 690px;
+}
+
+.civic-city__atlas {
+  position: relative;
+  min-width: 0;
+  min-height: 690px;
+  overflow: hidden;
+  background: #dfe8e6;
+  isolation: isolate;
+}
+
+.civic-city__map-field {
+  position: absolute;
+  inset: 0 var(--civic-lens-reserve) 0 0;
+}
+
+.civic-city__plot {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.civic-city__paper {
+  fill: #e2ebe8;
+}
+
+.civic-city__grid {
+  opacity: .8;
+}
+
+.civic-city__grid path {
+  stroke: rgba(18, 35, 63, .13);
+  stroke-width: .45;
+}
+
+.civic-city__district {
+  stroke: rgba(18, 35, 63, .48);
+  stroke-width: 1.2;
+}
+
+.civic-city__district--institutions {
+  fill: rgba(18, 35, 63, .2);
+}
+
+.civic-city__district--communications {
+  fill: rgba(72, 174, 176, .23);
+}
+
+.civic-city__district--markets {
+  fill: rgba(36, 87, 214, .17);
+}
+
+.civic-city__district--health {
+  fill: rgba(183, 214, 74, .31);
+}
+
+.civic-city__district--work {
+  fill: rgba(228, 71, 50, .13);
+}
+
+.civic-city__district--commons {
+  fill: rgba(250, 252, 250, .74);
+}
+
+.civic-city__river {
+  fill: none;
+  stroke: rgba(72, 174, 176, .66);
+  stroke-width: 3.7;
+}
+
+.civic-city__route {
+  fill: none;
+  stroke: rgba(18, 35, 63, .42);
+  stroke-dasharray: 1.2 1.2;
+  stroke-width: .85;
+}
+
+.civic-city__contour {
+  fill: none;
+  stroke: rgba(18, 35, 63, .24);
+  stroke-width: .7;
+}
+
+.civic-city__transect {
+  fill: none;
+  stroke: var(--civic-cobalt);
+  stroke-dasharray: 3 2;
+  stroke-width: 1.3;
+}
+
+.civic-city__transect.is-active {
+  stroke: var(--civic-vermilion);
+}
+
+.civic-city__arrowhead {
+  fill: var(--civic-vermilion);
+}
+
+.civic-city__transect-origin {
+  fill: var(--civic-white);
+  stroke: var(--civic-cobalt);
+  stroke-width: 1.2;
+}
+
+.civic-city__weather-sweep {
+  fill: none;
+  stroke: rgba(250, 252, 250, .8);
+  stroke-width: 5;
+  transform: translateX(-35%);
+  animation: civic-weather-sweep 7s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+
+@keyframes civic-weather-sweep {
+  0%, 12% { opacity: 0; transform: translateX(-38%); }
+  22% { opacity: .52; }
+  55% { opacity: .18; transform: translateX(115%); }
+  56%, 100% { opacity: 0; transform: translateX(115%); }
+}
+
+.civic-city__atlas-meta {
+  position: absolute;
+  z-index: 11;
+  top: .75rem;
+  right: .75rem;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  border: 1px solid rgba(18, 35, 63, .42);
+  background: rgba(250, 252, 250, .94);
+  color: var(--civic-muted);
+  padding: .42rem .6rem;
+  font: 590 .625rem var(--civic-font-label);
+}
+
+.civic-city__source {
+  color: var(--civic-navy);
+  font-weight: 740;
+}
+
+.civic-city__source::before {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: .4rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  content: "";
+}
+
+.civic-city__source--observed::before {
+  background: var(--civic-chartreuse);
+}
+
+.civic-city__source--mixed::before {
+  background: var(--civic-cyan);
+}
+
+.civic-city__source--derived::before {
+  background: transparent;
+}
+
+/*
+ * A district name is a map legend, not a map mark, so it is drawn as a PLATE.
+ *
+ * Two things were wrong at 300 residents. The label sat at z-index 2 while
+ * .civic-city__agent-layer sits at 5, so every one of the six names rendered
+ * UNDER the chips -- occlusion probing found 180 of 180 sample points covered,
+ * and "Works / firms, labor, and production" was gone entirely behind ~200 red
+ * chips. Raising the label above the chips is necessary but not sufficient:
+ * bare ink over a dense field of ringed discs is still unreadable whichever way
+ * the stack runs. So the label now carries the same opaque chrome plate the
+ * atlas already uses for its meta chip and its legend -- one plate idiom, three
+ * uses -- and its ink is measured against that plate rather than against
+ * whatever cartography happens to be underneath.
+ *
+ * It stays pointer-events: none, so the plate never steals a click from an
+ * agent chip beneath it. The full ladder is documented at .civic-city__agent-layer.
+ */
+.civic-city__district-label {
+  position: absolute;
+  z-index: 8;
+  display: flex;
+  max-width: 190px;
+  flex-direction: column;
+  border: 1px solid var(--civic-rule);
+  background: var(--civic-white);
+  padding: .3rem .45rem;
+  pointer-events: none;
+}
+
+.civic-city__district-label strong {
+  color: var(--civic-navy);
+  font: 700 clamp(.72rem, 1.1vw, 1rem)/1 var(--civic-font-display);
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+
+.civic-city__district-label span {
+  margin-top: .15rem;
+  color: #50647a;
+  font-size: .625rem;
+  line-height: 1.25;
+}
+
+/*
+ * The institutions label used to be white-on-white.
+ *
+ * These two rules paint the institutions district for a DARK fill, but on the
+ * light map that district is rgba(18, 35, 63, .2) over #e2ebe8 -- pale. "Civic
+ * Forum" measured 1.25:1 and its caption 1.08:1, i.e. invisible, on the Classic
+ * Observatory and on every light-theme atlas. There is nothing special about
+ * this district on a light ground, so it now reads like every other label; the
+ * dark atlas keeps its own override further down this file.
+ */
+
+.civic-city__firm {
+  cursor: pointer;
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  min-width: 70px;
+  height: 27px;
+  align-items: flex-end;
+  justify-content: center;
+  border: 1px solid rgba(18, 35, 63, .52);
+  background: rgba(250, 252, 250, .78);
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
+  padding: 0 .25rem .2rem;
+  color: var(--civic-navy);
+  font: 650 .625rem/1 var(--civic-font-label);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.civic-city__firm.is-selected,
+.civic-city__firm:focus-visible {
+  z-index: 8;
+  clip-path: none;
+  outline: 3px solid var(--civic-amber);
+  outline-offset: 3px;
+}
+
+.civic-city__object-explorer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem;
+  padding: .55rem .8rem;
+  border-bottom: 1px solid var(--civic-rule);
+  background: var(--civic-white);
+  color: var(--civic-navy);
+  font: 600 .75rem var(--civic-font-label);
+}
+.civic-city__object-explorer select {
+  min-width: 0;
+  width: min(100%, 20rem);
+  min-height: 2.25rem;
+  padding: .35rem;
+  color: inherit;
+  background: inherit;
+  border: 1px solid var(--civic-rule);
+}
+.civic-city__object-explorer select:focus-visible {
+  outline: 3px solid var(--civic-amber);
+}
+.civic-city--world-os .civic-city__object-explorer {
+  background: var(--ae-surface-1);
+  color: var(--ae-text);
+  border-color: var(--ae-border);
+}
+.civic-city__lens-actions button {
+  min-height: 2.5rem;
+  border: 1px solid var(--civic-rule);
+  padding: .5rem .7rem;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.civic-city__firm--health {
+  background: rgba(183, 214, 74, .82);
+}
+
+.civic-city__firm--communications {
+  background: rgba(72, 174, 176, .72);
+}
+
+.civic-city__firm--markets {
+  background: rgba(36, 87, 214, .2);
+}
+
+.civic-city__construction {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  width: 30px;
+  min-height: 24px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--civic-navy);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.civic-city__construction i {
+  display: block;
+  width: 22px;
+  height: 11px;
+  border: 2px dashed #9c6541;
+  background: rgba(238, 220, 189, .78);
+  box-shadow: 0 3px 0 rgba(91, 61, 43, .18);
+  transform: skewY(-8deg);
+}
+
+.civic-city__construction.is-foundation i {
+  height: 8px;
+  border-style: solid;
+  background: #b77147;
+  box-shadow: 0 4px 0 #79462f;
+}
+
+.civic-city__construction.is-frame i {
+  height: 21px;
+  border: 3px double #c57838;
+  background: rgba(255, 240, 199, .14);
+  box-shadow: inset 0 -2px 0 #c57838;
+}
+
+.civic-city__construction.is-shell i {
+  height: 25px;
+  border-style: solid;
+  background: #d6a854;
+  box-shadow: inset 0 6px 0 rgba(255, 243, 204, .32), 0 4px 0 #7b5731;
+}
+
+.civic-city__construction.is-completed i {
+  height: 29px;
+  border-style: solid;
+  background: #6f9d7f;
+  box-shadow: inset 0 7px 0 rgba(234, 247, 232, .3), 0 4px 0 #3f6550;
+}
+
+.civic-city__construction.is-cancelled i {
+  border-color: #9e4035;
+  background: repeating-linear-gradient(135deg, rgba(157, 64, 53, .65) 0 4px, rgba(250, 240, 221, .55) 4px 8px);
+}
+
+.civic-city__construction.is-aggregate i {
+  border-radius: 50%;
+  transform: none;
+}
+
+.civic-city__construction span {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  width: max-content;
+  max-width: 190px;
+  border-left: 2px solid #c57838;
+  background: rgba(250, 247, 238, .94);
+  padding: .18rem .3rem;
+  color: #5d452f;
+  font: 720 .5rem/1.25 var(--civic-font-label);
+  letter-spacing: .025em;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.civic-city__construction:hover,
+.civic-city__construction.is-selected {
+  z-index: 9;
+}
+
+.civic-city__construction:hover i,
+.civic-city__construction.is-selected i {
+  box-shadow: 0 0 0 3px var(--civic-white), 0 0 0 6px var(--civic-vermilion);
+}
+
+.civic-city__construction:focus-visible {
+  outline: 3px solid var(--civic-amber);
+  outline-offset: 5px;
+}
+
+.civic-city__place {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  width: 12px;
+  height: 12px;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.civic-city__place i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--civic-navy);
+  background: rgba(250, 252, 250, .92);
+  transform: rotate(45deg);
+}
+
+.civic-city__place.is-permit-office i {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--civic-navy);
+  background: var(--civic-chartreuse);
+  box-shadow: 0 0 0 3px rgba(183, 214, 74, .24);
+}
+
+.civic-city__place span {
+  position: absolute;
+  top: 13px;
+  left: 8px;
+  width: max-content;
+  max-width: 180px;
+  border: 1px solid var(--civic-navy);
+  background: rgba(250, 252, 250, .94);
+  padding: .2rem .34rem;
+  color: var(--civic-navy);
+  font: 700 .55rem/1.2 var(--civic-font-label);
+  letter-spacing: .02em;
+}
+
+.civic-city--dense .civic-city__firm {
+  width: 25px;
+  min-width: 25px;
+  height: 18px;
+  padding: 0;
+}
+
+.civic-city--dense .civic-city__firm span {
+  display: none;
+}
+
+/*
+ * ATLAS STACKING ORDER, in one place, because it is a real ladder and it was
+ * being written one rule at a time:
+ *
+ *    0  .civic-city__plot            the survey sheet, districts, river, routes
+ *    3  .civic-city__firm            firm footprints
+ *    4  .civic-city__place           real places and their tags
+ *    5  .civic-city__agent           resident chips
+ *    7  .civic-city__cluster         peripheral cluster discs
+ *    8  .civic-city__district-label  district name plates
+ *    9  .civic-city__agent / __cluster  hover, selected
+ *   10  .civic-city__agent           :focus-visible
+ *   11  .civic-city__atlas-meta, .civic-city__legend   map chrome
+ *   12  .civic-city__empty           error / empty / loading takeover
+ *   15  .civic-city__lens            evidence panel
+ *
+ * The layer itself carries NO z-index on purpose. When it had one it opened a
+ * stacking context, which trapped the hover, selected and focus steps inside it
+ * -- so a chip could never rise above anything outside the layer, and once the
+ * district plates went in at 8, the one chip the reader had actually selected
+ * was the one the plate covered. The chips now carry their own steps, which
+ * keeps them over firms and places exactly as before and lets the selected mark
+ * come out on top of a label.
+ */
+.civic-city__agent-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* Same shape as the agent layer above: no z-index on the layer, so a cluster
+   under the reader's cursor can rise over a district plate the way a chip does. */
+.civic-city__cluster-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.civic-city__cluster {
+  position: absolute;
+  z-index: 7;
+  display: grid;
+  width: 72px;
+  min-height: 72px;
+  place-content: center;
+  border: 3px solid var(--civic-white);
+  border-radius: 50%;
+  background: var(--civic-chartreuse);
+  box-shadow: 0 0 0 1px var(--civic-navy), 0 8px 24px rgba(18, 35, 63, .2);
+  color: var(--civic-navy);
+  padding: .35rem;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+  pointer-events: auto;
+}
+
+.civic-city__cluster strong {
+  font: 760 1.35rem/1 var(--civic-font-label);
+}
+
+.civic-city__cluster span {
+  max-width: 58px;
+  overflow: hidden;
+  font: 650 .48rem/1.15 var(--civic-font-label);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.civic-city__cluster:hover,
+.civic-city__cluster:focus-visible {
+  z-index: 9;
+  box-shadow: 0 0 0 3px var(--civic-white), 0 0 0 6px var(--civic-cobalt), 0 10px 28px rgba(18, 35, 63, .28);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.civic-city__agent {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 2px solid var(--civic-white);
+  border-radius: 50%;
+  background: var(--civic-navy);
+  box-shadow: 0 0 0 1px rgba(18, 35, 63, .46);
+  color: white;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  transition: box-shadow 140ms ease, transform 140ms ease;
+}
+
+.civic-city__agent span {
+  font: 700 .43rem/1 var(--civic-font-label);
+  letter-spacing: -.04em;
+}
+
+/* Above the district plates: the mark under the reader's cursor, and the mark
+   the evidence lens is describing, are never the thing that gets covered. */
+.civic-city__agent:hover,
+.civic-city__agent.is-selected {
+  z-index: 9;
+  box-shadow: 0 0 0 3px var(--civic-white), 0 0 0 5px var(--civic-cobalt);
+  transform: translate(-50%, -50%) scale(1.28);
+}
+
+.civic-city__agent:focus-visible {
+  z-index: 10;
+}
+
+.civic-city__agent--communications {
+  background: #227f82;
+}
+
+.civic-city__agent--markets {
+  background: var(--civic-cobalt);
+}
+
+.civic-city__agent--institutions {
+  background: var(--civic-navy);
+}
+
+.civic-city__agent--health {
+  background: #60770f;
+}
+
+.civic-city__agent--work {
+  background: #bd3827;
+}
+
+.civic-city__agent.has-event::after {
+  position: absolute;
+  inset: -6px;
+  border: 2px solid var(--civic-vermilion);
+  border-radius: 50%;
+  content: "";
+  animation: civic-event-ring 2.3s ease-out infinite;
+}
+
+@keyframes civic-event-ring {
+  0%, 30% { opacity: .9; transform: scale(.72); }
+  72%, 100% { opacity: 0; transform: scale(1.32); }
+}
+
+.civic-city__legend {
+  position: absolute;
+  z-index: 11;
+  left: .75rem;
+  bottom: .75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  border: 1px solid rgba(18, 35, 63, .42);
+  background: rgba(250, 252, 250, .94);
+  padding: .45rem .6rem;
+  color: #4d6076;
+  font-size: .625rem;
+  font-weight: 630;
+}
+
+.civic-city__legend span {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.civic-city__legend i {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--civic-navy);
+  border-radius: 50%;
+  background: var(--civic-navy);
+}
+
+.civic-city__legend i.has-event {
+  border: 2px solid var(--civic-vermilion);
+  background: white;
+}
+
+.civic-city__legend i.is-cluster {
+  width: 12px;
+  height: 12px;
+  border: 2px solid white;
+  background: var(--civic-chartreuse);
+  box-shadow: 0 0 0 1px var(--civic-navy);
+}
+
+.civic-city__legend i.is-construction {
+  width: 12px;
+  height: 9px;
+  border: 2px solid #c57838;
+  border-radius: 0;
+  background: rgba(214, 168, 84, .7);
+}
+
+.civic-city__legend b {
+  width: 12px;
+  height: 8px;
+  border: 1px solid var(--civic-navy);
+  background: var(--civic-chartreuse);
+}
+
+.civic-city__coordinates {
+  position: absolute;
+  z-index: 2;
+  right: .7rem;
+  bottom: .72rem;
+  display: flex;
+  gap: .7rem;
+  /* A quiet annotation, not a faded one: at .62 alpha this measured 4.18:1
+     against the map sheet. */
+  color: var(--civic-muted);
+  font: 570 .49rem var(--civic-font-label);
+}
+
+.civic-city__empty {
+  position: absolute;
+  z-index: 12;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  width: min(360px, calc(100% - 2rem));
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid var(--civic-navy);
+  background: var(--civic-white);
+  padding: 1.2rem;
+  transform: translate(-50%, -50%);
+}
+
+.civic-city__empty strong {
+  color: var(--civic-navy);
+  font: 700 1.25rem var(--civic-font-display);
+}
+
+.civic-city__empty span {
+  margin-top: .3rem;
+  color: var(--civic-muted);
+  font-size: .72rem;
+}
+
+.civic-city__empty button {
+  min-height: 36px;
+  margin-top: .9rem;
+  border: 1px solid var(--civic-cobalt);
+  background: var(--civic-cobalt);
+  color: white;
+  padding: 0 .75rem;
+  font-size: .66rem;
+  font-weight: 700;
+}
+
+.civic-city__lens {
+  position: absolute;
+  z-index: 15;
+  top: var(--civic-lens-gutter);
+  right: var(--civic-lens-gutter);
+  bottom: var(--civic-lens-gutter);
+  display: flex;
+  width: var(--civic-lens-w);
+  min-width: 0;
+  max-height: calc(100% - var(--civic-lens-gutter) * 2);
+  flex-direction: column;
+  overflow: auto;
+  border: 1px solid var(--civic-navy);
+  background: var(--civic-white);
+  box-shadow: 0 16px 40px rgba(18, 35, 63, .18);
+}
+
+.civic-city__mobile-peek {
+  display: none;
+}
+
+.civic-city__lens > header {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--civic-navy);
+  padding: .8rem 1rem;
+}
+
+.civic-city__lens > header > div:first-child {
+  min-width: 0;
+}
+
+.civic-city__lens > header p {
+  margin: 0;
+  color: var(--civic-cobalt);
+  font: 750 .64rem var(--civic-font-label);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.civic-city__lens > header span {
+  display: block;
+  margin-top: .16rem;
+  color: var(--civic-muted);
+  font-size: .625rem;
+}
+
+.civic-city__lens-nav {
+  display: flex;
+  border: 1px solid var(--civic-rule);
+}
+
+.civic-city__lens-nav button {
+  width: 34px;
+  height: 32px;
+  border: 0;
+  background: white;
+  color: var(--civic-navy);
+}
+
+.civic-city__lens-nav button + button {
+  border-left: 1px solid var(--civic-rule);
+}
+
+.civic-city__lens-nav button:hover:not(:disabled) {
+  background: var(--civic-paper);
+}
+
+.civic-city__identity {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: .85rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--civic-rule);
+}
+
+.civic-city__avatar {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 2px solid var(--civic-white);
+  border-radius: 50%;
+  background: var(--civic-navy);
+  box-shadow: 0 0 0 1px var(--civic-navy);
+  color: white;
+  font: 700 .73rem var(--civic-font-label);
+}
+
+.civic-city__avatar--communications {
+  background: #227f82;
+}
+
+.civic-city__avatar--markets {
+  background: var(--civic-cobalt);
+}
+
+.civic-city__avatar--health {
+  background: #60770f;
+}
+
+.civic-city__avatar--work {
+  background: #bd3827;
+}
+
+.civic-city__identity p {
+  margin: 0;
+  color: var(--civic-muted);
+  font: 600 .625rem var(--civic-font-label);
+  text-transform: uppercase;
+}
+
+.civic-city__identity h3 {
+  margin: .18rem 0 .08rem;
+  overflow: hidden;
+  color: var(--civic-navy);
+  font: 700 1.35rem/1 var(--civic-font-display);
+  letter-spacing: -.015em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.civic-city__identity div > span {
+  display: block;
+  overflow: hidden;
+  color: #52647a;
+  font-size: .68rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.civic-city__activity {
+  display: flex;
+  min-height: 106px;
+  flex-direction: column;
+  justify-content: center;
+  padding: .85rem 1rem;
+  border-bottom: 1px solid var(--civic-navy);
+  background: #e7ecea;
+}
+
+.civic-city__activity--event {
+  background: var(--civic-cobalt);
+  color: white;
+}
+
+.civic-city__activity > span {
+  color: var(--civic-muted);
+  font: 650 .625rem var(--civic-font-label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.civic-city__activity--event > span {
+  color: #dbe5ff;
+}
+
+.civic-city__activity strong {
+  margin-top: .25rem;
+  color: var(--civic-navy);
+  font: 700 1.45rem/1 var(--civic-font-display);
+}
+
+.civic-city__activity--event strong {
+  color: white;
+}
+
+.civic-city__activity small {
+  margin-top: .32rem;
+  color: #5d6f81;
+  font-size: .625rem;
+}
+
+.civic-city__activity--event small {
+  color: #dbe5ff;
+}
+
+.civic-city__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  border-bottom: 1px solid var(--civic-rule);
+}
+
+.civic-city__facts > div {
+  min-width: 0;
+  min-height: 60px;
+  padding: .62rem .8rem;
+  border-right: 1px solid var(--civic-rule);
+  border-bottom: 1px solid var(--civic-rule);
+}
+
+.civic-city__facts > div:nth-child(2n) {
+  border-right: 0;
+}
+
+.civic-city__facts > div:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.civic-city__facts dd {
+  overflow: hidden;
+  margin: .24rem 0 0;
+  color: var(--civic-navy);
+  font-size: .67rem;
+  font-weight: 630;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.civic-city__record {
+  margin: .8rem .8rem 0;
+  border: 1px solid var(--civic-rule);
+  background: #f2f5f3;
+}
+
+.civic-city__record > header {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--civic-rule);
+  padding: 0 .65rem;
+  color: var(--civic-muted);
+  font: 650 .625rem var(--civic-font-label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.civic-city__record > header b {
+  color: var(--civic-cobalt);
+  font-weight: 700;
+}
+
+.civic-city__record dl {
+  margin: 0;
+}
+
+.civic-city__record dl > div {
+  display: grid;
+  grid-template-columns: minmax(90px, .7fr) minmax(0, 1.3fr);
+  gap: .55rem;
+  padding: .42rem .65rem;
+  border-bottom: 1px solid #dce2e1;
+}
+
+.civic-city__record dl > div:last-child {
+  border-bottom: 0;
+}
+
+.civic-city__record dd {
+  overflow: hidden;
+  margin: 0;
+  color: var(--civic-navy);
+  font: 590 .625rem var(--civic-font-label);
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Recorded values are never abbreviated in narrow evidence inspectors. */
+.civic-city__record--education > header,
+.civic-city__record--production > header {
+  flex-wrap: wrap;
+  gap: .25rem;
+  padding-block: .4rem;
+}
+
+.civic-city__record--education dl > div,
+.civic-city__record--production dl > div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: .2rem;
+}
+
+.civic-city__record--education dd,
+.civic-city__record--production dd {
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-overflow: clip;
+  text-align: left;
+  font: 600 .72rem/1.45 var(--civic-font-label);
+}
+
+.civic-city__record > p {
+  margin: 0;
+  padding: .7rem;
+  color: var(--civic-muted);
+  font-size: .62rem;
+}
+
+.civic-city__receipt {
+  margin: .55rem .8rem 0;
+  border: 1px solid var(--civic-navy);
+  background: #fffef8;
+}
+
+.civic-city__receipt header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--civic-rule);
+  padding: .42rem .65rem;
+  color: var(--civic-muted);
+  font: 650 .6rem var(--civic-font-label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.civic-city__receipt p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .28rem;
+  align-items: center;
+  margin: 0;
+  padding: .62rem .65rem;
+  color: var(--civic-navy);
+  font: 650 .62rem/1.35 var(--civic-font-label);
+}
+
+.civic-city__receipt p i {
+  color: var(--civic-cobalt);
+  font-style: normal;
+}
+
+.civic-city__lens-actions {
+  display: grid;
+  gap: .4rem;
+  margin-top: auto;
+  padding: .8rem;
+}
+
+.civic-city__lens-actions a {
+  display: flex;
+  min-height: 39px;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--civic-navy);
+  background: white;
+  color: var(--civic-navy);
+  padding: 0 .7rem;
+  font-size: .64rem;
+  font-weight: 690;
+  text-decoration: none;
+}
+
+.civic-city__lens-actions a:hover {
+  background: var(--civic-paper);
+}
+
+.civic-city__lens-actions a.is-primary {
+  border-color: var(--civic-cobalt);
+  background: var(--civic-cobalt);
+  color: white;
+}
+
+.civic-city__lens-actions a.is-primary:hover {
+  background: #1848bc;
+}
+
+.civic-city__no-trace {
+  color: var(--civic-muted);
+  font-size: .625rem;
+  line-height: 1.4;
+}
+
+.civic-city__lens-empty {
+  display: grid;
+  flex: 1;
+  place-content: center;
+  justify-items: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.civic-city__lens-empty > span {
+  color: var(--civic-cobalt);
+  font-size: 2.5rem;
+}
+
+.civic-city__lens-empty h3 {
+  margin: .5rem 0 .25rem;
+  color: var(--civic-navy);
+  font: 700 1.3rem var(--civic-font-display);
+}
+
+.civic-city__lens-empty p {
+  max-width: 32ch;
+  margin: 0;
+  color: var(--civic-muted);
+  font-size: .7rem;
+  line-height: 1.55;
+}
+
+.civic-city__lens > footer {
+  display: flex;
+  flex-direction: column;
+  gap: .28rem;
+  border-top: 1px solid var(--civic-navy);
+  padding: .7rem .8rem;
+  color: #4f6177;
+  font-size: .625rem;
+}
+
+.civic-city__lens > footer > span {
+  display: flex;
+  align-items: center;
+  gap: .38rem;
+  font-weight: 690;
+}
+
+.civic-city__lens > footer small {
+  color: var(--civic-muted);
+  font-size: .625rem;
+  line-height: 1.35;
+}
+
+.civic-city__provenance {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--civic-navy);
+  border-radius: 50%;
+}
+
+.civic-city__provenance--observed {
+  background: var(--civic-chartreuse);
+}
+
+.civic-city__provenance--mixed {
+  background: var(--civic-cyan);
+}
+
+.civic-city__instruments {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--civic-navy);
+  background: var(--civic-navy);
+  color: white;
+}
+
+.civic-city__instruments > div {
+  min-width: 0;
+  min-height: 86px;
+  padding: .8rem 1rem;
+  border-right: 1px solid rgba(250, 252, 250, .22);
+}
+
+.civic-city__instruments > div:last-child {
+  border-right: 0;
+}
+
+.civic-city__instruments dt {
+  color: #aebbc5;
+}
+
+.civic-city__instruments dd {
+  margin: .24rem 0 .05rem;
+}
+
+.civic-city__instrument-value {
+  display: block;
+  color: var(--civic-chartreuse);
+  font: 700 1.25rem var(--civic-font-display);
+  letter-spacing: -.015em;
+}
+
+.civic-city__instruments small {
+  display: block;
+  overflow: hidden;
+  color: #c6d0d6;
+  font-size: .625rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+ * World OS shell chrome.
+ *
+ * This block used to repaint the shell in the civic palette — navy rail, cream
+ * topbar, chartreuse active nav — while the workspace beneath it ran on the dark
+ * token ladder. That is what made one screen read as two themes with a seam down
+ * the middle. Everything here now resolves from src/design/tokens.css, so the
+ * chrome is the same surface as the workspace and follows data-theme in both
+ * directions. Only civic *typography* and the emblem's silhouette are kept.
+ *
+ * The workspace CONTENT area now resolves the same way: .world-os-main is painted
+ * from the token ladder in src/ui/ui.css, and all ten workspaces share it. The
+ * light paper ground the rules further down this file were written for is retired.
+ */
+.world-os-rail {
+  border-right-color: var(--ae-border-soft);
+  background: var(--ae-bg);
+  color: var(--ae-text);
+  backdrop-filter: none;
+}
+
+.world-os-brand {
+  border-bottom-color: var(--ae-border-soft);
+}
+
+.world-os-brand img {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  clip-path: polygon(12% 0, 88% 0, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0 88%, 0 12%);
+  object-fit: contain;
+}
+
+.world-os-brand-copy strong {
+  color: var(--ae-text-hi);
+  font-family: var(--civic-font-display);
+}
+
+.world-os-brand-copy span,
+.world-os-nav-copy small,
+.world-os-nav-link.active .world-os-nav-copy small {
+  color: var(--ae-text-3);
+  font-size: var(--ae-fs-6);
+}
+
+.world-os-rail-toggle {
+  border-color: transparent;
+  background: transparent;
+  color: var(--ae-text-3);
+}
+
+.world-os-rail-toggle:hover {
+  border-color: var(--ae-border);
+  background: var(--ae-surface-2);
+  color: var(--ae-text-hi);
+}
+
+.world-os-nav-group-title {
+  color: var(--ae-text-3);
+  font-size: var(--ae-fs-6);
+}
+
+.world-os-nav a.world-os-nav-link {
+  border-radius: var(--ae-radius);
+  color: var(--ae-text-2);
+}
+
+.world-os-nav a.world-os-nav-link:hover {
+  border-color: var(--ae-border-soft);
+  background: var(--ae-surface-1);
+  color: var(--ae-text);
+}
+
+.world-os-nav a.world-os-nav-link.active {
+  border-color: var(--ae-border);
+  background: var(--ae-surface-2);
+  color: var(--ae-text-hi);
+}
+
+.world-os-nav-icon {
+  border-color: var(--ae-border-soft);
+  background: transparent;
+  color: var(--ae-text-2);
+}
+
+.world-os-nav-link.active .world-os-nav-icon {
+  border-color: var(--ae-border);
+  background: var(--ae-surface-3);
+  color: var(--ae-text-hi);
+}
+
+.world-os-nav-link.active .world-os-nav-indicator {
+  background: var(--ae-text-2);
+  box-shadow: none;
+}
+
+.world-os-rail-footer {
+  border-top-color: var(--ae-border-soft);
+}
+
+.world-os-rail-footer > a {
+  color: var(--ae-text-2);
+}
+
+.world-os-rail-footer > a:hover {
+  border-color: var(--ae-border-soft);
+  background: var(--ae-surface-1);
+  color: var(--ae-text-hi);
+}
+
+.world-os-rail-orbit {
+  border-color: var(--ae-border);
+}
+
+.world-os-rail-orbit::before {
+  border-color: var(--ae-border-soft);
+}
+
+.world-os-rail-orbit::after {
+  background: var(--ae-text-4);
+}
+
+.world-os-rail-footer-copy small {
+  color: var(--ae-text-3);
+  font-size: var(--ae-fs-6);
+}
+
+.world-os-topbar {
+  border-bottom-color: var(--ae-border-soft);
+  background: var(--ae-bg);
+  color: var(--ae-text);
+  backdrop-filter: none;
+}
+
+.world-os-topbar .citizen-menu-dropdown > summary {
+  min-height: 34px;
+  gap: var(--ae-space-2);
+  padding: 0 var(--ae-space-3);
+  border-color: var(--ae-border-soft);
+  border-radius: var(--ae-radius);
+  background: var(--ae-surface-1);
+  color: var(--ae-text-2);
+  font-size: var(--ae-fs-5);
+  font-weight: 600;
+}
+
+.world-os-topbar .citizen-menu-dropdown > summary:hover,
+.world-os-topbar .citizen-menu-dropdown[open] > summary {
+  border-color: var(--ae-border);
+  color: var(--ae-text-hi);
+}
+
+.world-os-topbar .citizen-menu--panel {
+  border-color: var(--ae-border);
+  border-radius: var(--ae-radius);
+  background: var(--ae-surface-1);
+  box-shadow: none;
+}
+
+.world-os-topbar .citizen-menu--panel a {
+  border-radius: var(--ae-radius-sm);
+  color: var(--ae-text);
+}
+
+.world-os-topbar .citizen-menu--panel a:hover,
+.world-os-topbar .citizen-menu--panel a.is-active {
+  border-color: var(--ae-border-soft);
+  background: var(--ae-surface-2);
+  color: var(--ae-text-hi);
+}
+
+.world-os-heading h2,
+.world-os-panel h3,
+.world-os-thread-detail h3,
+.world-os-evidence h3,
+.world-os-inspector-title h3,
+.world-os-inspector-empty h3,
+.world-os-empty h2,
+.world-os-empty h3 {
+  color: var(--ae-text-hi);
+}
+
+.world-os-context h1 {
+  color: var(--ae-text-hi);
+}
+
+.world-os-context h1,
+.world-os-heading h2 {
+  font-family: var(--civic-font-display);
+}
+
+/* One eyebrow everywhere. This used to fork: the shell's own kickers took the
+   token ink and the nine workspaces kept civic cobalt, which measured 1.35:1
+   once their cards stopped being paper. There is only one kicker now. */
+.world-os-kicker {
+  color: var(--ae-text-3);
+  font-size: var(--ae-fs-6);
+}
+
+.world-os-run-pill {
+  border-radius: var(--ae-radius-sm);
+  color: var(--ae-text-3);
+  font-size: var(--ae-fs-6);
+}
+
+.world-os-tick-control,
+.world-os-command-button,
+.world-os-transport {
+  border-radius: var(--ae-radius);
+  background: var(--ae-surface-1);
+}
+
+.world-os-tick-control button {
+  border-radius: var(--ae-radius-sm);
+  color: var(--ae-text-2);
+}
+
+.world-os-tick-control button:hover {
+  background: var(--ae-surface-2);
+  color: var(--ae-text-hi);
+}
+
+.world-os-tick-control button.active {
+  background: var(--ae-surface-3);
+  color: var(--ae-text-hi);
+}
+
+.world-os-tick-control input {
+  color: var(--ae-text-hi);
+}
+
+.world-os-command-button {
+  color: var(--ae-text-2);
+}
+
+.world-os-command-button:hover {
+  color: var(--ae-text-hi);
+}
+
+.world-os-command-button kbd,
+.world-os-command kbd {
+  border-color: var(--ae-border-soft);
+  background: var(--ae-surface-3);
+  /* --ae-text-3 is calibrated against surface-1 and surface-2; on surface-3 it
+     measures 4.30:1, under the floor. The key cap is the only chip in the shell
+     drawn on surface-3, so it reads one tier up. */
+  color: var(--ae-text-2);
+  font-size: var(--ae-fs-6);
+}
+
+.world-os-transport strong {
+  color: var(--ae-text-hi);
+}
+
+.world-os-transport small {
+  color: var(--ae-text-3);
+  font-size: var(--ae-fs-6);
+}
+
+.world-os-health,
+.world-os-health--live,
+.world-os-health--stale,
+.world-os-live-dot {
+  box-shadow: none;
+}
+
+.world-os-live-dot {
+  background: var(--ae-pos);
+}
+
+/*
+ * The content measure for the workspace area. The ground it sits on is painted by
+ * .world-os-main in src/ui/ui.css, which all ten workspaces now share.
+ */
+.world-os-shell .world-os-main {
+  max-width: 1760px;
+}
+
+.world-os-panel,
+.world-os-thread-list,
+.world-os-thread-detail,
+.world-os-evidence,
+.world-os-empty,
+.world-os-agent-input,
+.world-os-event-inspector,
+.world-os-metrics,
+.world-os-provider-deck,
+.world-os-people-list,
+.world-os-person-detail > article {
+  border-color: var(--ae-border-soft);
+  border-radius: var(--ae-radius);
+  background: var(--ae-surface-1);
+  color: var(--ae-text);
+}
+
+.world-os-panel > header,
+.world-os-thread-detail > header,
+.world-os-message-inspector > header {
+  border-bottom-color: var(--ae-border-soft);
+}
+
+.world-os-metrics > a {
+  border-right-color: var(--ae-border-soft);
+  color: var(--ae-text-hi);
+}
+
+.world-os-metrics > a:hover {
+  background: var(--ae-surface-2);
+}
+
+.world-os-metrics strong,
+.world-os-event-copy strong {
+  color: var(--ae-text-hi);
+}
+
+.world-os-metric-label,
+.world-os-metrics small,
+.world-os-event-copy small,
+.world-os-policy-note {
+  color: var(--ae-text-3);
+  font-size: var(--ae-fs-6);
+}
+
+/* .muted is shared with the Classic Observatory, which is still a paper
+   document, so it keeps the civic ink there and takes the token ink inside the
+   shell. Same class, two grounds, stated once. */
+.muted {
+  color: var(--civic-muted);
+  font-size: .625rem;
+}
+
+.world-os-shell .muted {
+  color: var(--ae-text-3);
+  font-size: var(--ae-fs-6);
+}
+
+/*
+ * The other shared classes, same story as .muted.
+ *
+ * .button / .field predate both grounds and are still the Observatory's
+ * controls, so index.css keeps the mint originals and the shell gets the token
+ * ones. Inside World OS the untouched .button measured 3.49:1 on hover in the
+ * light theme, and its judgement-free mint said "positive" on every Select and
+ * every filter. It is now surface + line like the rest of the system, and a
+ * primary action is a washed accent chip -- white on --ae-accent is 2.4:1, so a
+ * filled one could not have been read.
+ */
+.world-os-shell .button {
+  border-color: var(--ae-border-soft);
+  border-radius: var(--ae-radius-sm);
+  background: var(--ae-surface-2);
+  color: var(--ae-text);
+}
+
+.world-os-shell .button:hover:not(:disabled) {
+  border-color: var(--ae-border);
+  background: var(--ae-surface-3);
+  color: var(--ae-text-hi);
+  transform: none;
+}
+
+.world-os-shell .button-primary,
+.world-os-shell .button-primary:hover:not(:disabled) {
+  border-color: var(--ae-accent);
+  background: var(--ae-wash-accent);
+  color: var(--ae-accent);
+}
+
+.world-os-shell .button-primary:hover:not(:disabled) {
+  background: var(--ae-surface-3);
+}
+
+.world-os-shell .button-danger {
+  border-color: var(--ae-neg);
+  color: var(--ae-neg);
+}
+
+.world-os-shell .field {
+  border-color: var(--ae-border-soft);
+  border-radius: var(--ae-radius-sm);
+  background: var(--ae-inset);
+  color: var(--ae-text-hi);
+}
+
+/*
+ * Agent Commons was the last surface still painted from the Tailwind palette --
+ * text-slate-500, text-mint-300, text-gold-300, divide-mint-300/10. Those are
+ * fixed hexes: they cannot follow data-theme, and this run has an empty feed, so
+ * no measurement would ever have caught them. The markup now names these
+ * classes and they resolve from the same ladder as everything else.
+ */
+.world-os-commons-list > li + li {
+  border-top: 1px solid var(--ae-divider);
+}
+
+.world-os-commons-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ae-space-2);
+  color: var(--ae-text-3);
+  font-size: var(--ae-fs-5);
+}
+
+.world-os-commons-name {
+  color: var(--ae-text-hi);
+}
+
+.world-os-commons-body {
+  margin-top: var(--ae-space-2);
+  color: var(--ae-text);
+  font-size: var(--ae-fs-3);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.world-os-commons-tag {
+  border: 1px solid var(--ae-accent);
+  border-radius: 999px;
+  padding: 1px var(--ae-space-2);
+  color: var(--ae-accent);
+}
+
+/* A moderation label is a claim about the item, so it is caution, not decoration. */
+.world-os-commons-label {
+  margin-top: var(--ae-space-2);
+  color: var(--ae-caution);
+  font-size: var(--ae-fs-5);
+}
+
+.world-os-commons-rep {
+  color: var(--ae-accent);
+  font-size: var(--ae-fs-5);
+}
+
+.world-os-segmented {
+  border-radius: var(--ae-radius-sm);
+  background: var(--ae-surface-2);
+}
+
+.world-os-segmented button {
+  border-radius: var(--ae-radius-sm);
+  color: var(--ae-text-2);
+}
+
+.world-os-segmented button[aria-pressed="true"] {
+  background: var(--ae-surface-3);
+  color: var(--ae-text-hi);
+}
+
+.world-os-segmented button[aria-pressed="true"] span {
+  color: var(--ae-text-hi);
+}
+
+.world-os-segmented button span,
+.world-os-event-tick,
+.world-os-inspector-title > span {
+  font-size: .625rem;
+}
+
+.world-os-event-stream .world-os-timeline li {
+  border-bottom-color: var(--ae-divider);
+}
+
+.world-os-event-stream .world-os-timeline li.selected {
+  background: var(--ae-surface-3);
+}
+
+.world-os-event-select:hover .world-os-event-copy strong {
+  color: var(--ae-accent);
+}
+
+.world-os-event-stream .world-os-timeline li > a {
+  border-left-color: var(--ae-border-soft);
+  color: var(--ae-accent);
+}
+
+.world-os-event-inspector {
+  border-top: 2px solid var(--ae-accent);
+}
+
+.world-os-inspector-orbit {
+  display: none;
+}
+
+.world-os-payload pre,
+.world-os-evidence pre {
+  border: 1px solid var(--ae-border-soft);
+  border-radius: var(--ae-radius-sm);
+  background: var(--ae-inset);
+  color: var(--ae-text);
+  font-size: var(--ae-fs-6);
+}
+
+.world-os-event-inspector dt,
+.world-os-payload > span {
+  color: var(--ae-text-3);
+  font-size: var(--ae-fs-6);
+}
+
+.world-os-event-inspector dd {
+  color: var(--ae-text);
+  font-size: var(--ae-fs-6);
+}
+
+.world-os-alert,
+.world-os-error {
+  border-radius: 4px;
+}
+
+/* The shimmer itself is drawn from tokens in index.css; only the radius is set
+   here, so a loading panel is the same object as the panel it becomes. */
+.world-os-loading {
+  border-radius: var(--ae-radius);
+}
+
+.world-os-command-backdrop {
+  background: rgba(0, 0, 0, .62);
+}
+
+.world-os-command {
+  border-color: var(--ae-border);
+  border-radius: var(--ae-radius-lg);
+  background: var(--ae-surface-1);
+  color: var(--ae-text);
+}
+
+.world-os-command-search {
+  border-color: var(--ae-border);
+  border-radius: var(--ae-radius);
+  background: var(--ae-inset);
+  color: var(--ae-text-3);
+}
+
+.world-os-command-search input {
+  color: var(--ae-text-hi);
+}
+
+.world-os-command-results > button {
+  border-radius: var(--ae-radius);
+  color: var(--ae-text);
+}
+
+.world-os-command-results > button:hover,
+.world-os-command-results > button:focus-visible {
+  background: var(--ae-surface-2);
+}
+
+.world-os-command-results small,
+.world-os-command-arrow,
+.world-os-command > footer {
+  color: var(--ae-text-3);
+  font-size: var(--ae-fs-6);
+}
+
+.world-os-command > footer {
+  border-top-color: var(--ae-border-soft);
+}
+
+.world-os-agent-input input,
+.world-os-filters input,
+.world-os-filters select,
+.world-os-hypotheses textarea,
+.world-os-people-list input {
+  border-color: var(--ae-border-soft);
+  border-radius: var(--ae-radius-sm);
+  background: var(--ae-inset);
+  color: var(--ae-text-hi);
+}
+
+.world-os-semantic-panel th {
+  background: var(--ae-surface-2);
+  color: var(--ae-text-3);
+}
+
+.world-os-semantic-panel th,
+.world-os-semantic-panel td {
+  border-bottom-color: var(--ae-divider);
+}
+
+.world-os-semantic-panel tr.selected {
+  background: var(--ae-surface-3);
+}
+
+.world-os-causal-graph > g > text,
+.world-os-causal-graph g[role="button"] text {
+  fill: var(--ae-text);
+  stroke: var(--ae-surface-1);
+}
+
+.world-os-causal-graph g[role="button"] circle {
+  fill: var(--ae-surface-2);
+  stroke: var(--ae-accent);
+}
+
+.world-os-causal-graph line {
+  stroke: var(--ae-border);
+}
+
+.world-os-causal-graph marker path {
+  fill: var(--ae-accent);
+}
+
+/* Untrusted agent prose is fenced in the caution channel, not the interaction
+   channel — the reader must not mistake "quoted from an agent" for "a link". */
+.world-os-message-body {
+  border-left-color: var(--ae-caution);
+  background: var(--ae-wash-caution);
+  color: var(--ae-text);
+}
+
+.world-os-untrusted-label {
+  color: var(--ae-caution);
+}
+
+.world-os-thread-list > button,
+.world-os-message-chronology button {
+  color: var(--ae-text);
+}
+
+.world-os-thread-list > button:hover,
+.world-os-thread-list > button.active,
+.world-os-message-chronology button[aria-pressed="true"] {
+  border-color: var(--ae-accent);
+  background: var(--ae-surface-3);
+}
+
+.world-os-provider-lane {
+  border-color: var(--ae-border-soft);
+  background: var(--ae-surface-2);
+}
+
+.world-os-provider-lane-head strong,
+.world-os-provider-global strong,
+.world-os-person-identity h3 {
+  color: var(--ae-text-hi);
+}
+
+.world-os-provider-global span {
+  color: var(--ae-accent);
+  font-size: var(--ae-fs-6);
+}
+
+.world-os-provider-global small,
+.world-os-provider-lane-head em,
+.world-os-provider-lane dt,
+.world-os-provider-lane > small {
+  color: var(--ae-text-3);
+  font-size: var(--ae-fs-6);
+}
+
+.world-os-provider-lane dd {
+  color: var(--ae-text);
+  font-size: var(--ae-fs-6);
+}
+
+.world-os-provider-capacity {
+  background: var(--ae-track);
+}
+
+.world-os-provider-capacity span {
+  background: var(--ae-accent);
+}
+
+/* Classic Observatory: preserve every control while moving it onto the same civic field. */
+.civic-observatory {
+  min-height: 100vh;
+  background: transparent;
+  color: var(--civic-ink);
+}
+
+.civic-run-header {
+  border-bottom-color: var(--civic-navy) !important;
+  background: rgba(250, 252, 250, .98) !important;
+  color: var(--civic-navy);
+  backdrop-filter: none !important;
+}
+
+.civic-run-header__brand {
+  display: flex;
+  min-width: 200px;
+  align-items: center;
+  gap: .65rem;
+}
+
+.civic-run-header__brand img {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  clip-path: polygon(12% 0, 88% 0, 100% 12%, 100% 88%, 88% 100%, 12% 100%, 0 88%, 0 12%);
+  object-fit: contain;
+}
+
+.civic-run-header .eyebrow {
+  color: var(--civic-cobalt);
+}
+
+.civic-run-header .button,
+.civic-observatory .button {
+  border-color: var(--civic-rule);
+  border-radius: 3px;
+  background: white;
+  color: var(--civic-navy);
+  box-shadow: none;
+}
+
+.civic-run-header .button:hover:not(:disabled),
+.civic-observatory .button:hover:not(:disabled) {
+  border-color: var(--civic-cobalt);
+  background: #edf1fa;
+  color: var(--civic-cobalt);
+  transform: none;
+}
+
+.civic-run-header .button-primary {
+  border-color: var(--civic-cobalt);
+  background: var(--civic-cobalt);
+  color: white;
+}
+
+.civic-run-header .button-primary:hover:not(:disabled) {
+  background: #1848bc;
+  color: white;
+}
+
+.civic-run-header .button-danger {
+  border-color: var(--civic-vermilion);
+  color: #b62f1e;
+}
+
+.civic-run-header .field,
+.civic-observatory .field {
+  border-color: var(--civic-rule);
+  border-radius: 3px;
+  background: white;
+  color: var(--civic-navy);
+}
+
+.civic-run-header .bg-ink-850 {
+  border-color: var(--civic-rule);
+  background: #e7ecea;
+}
+
+.civic-run-header .bg-ink-700 {
+  background: #d8dfde;
+}
+
+.civic-run-header [role="progressbar"] > div {
+  background: var(--civic-cobalt);
+}
+
+.civic-run-header .text-slate-500,
+.civic-observatory .text-slate-500 {
+  color: var(--civic-muted);
+}
+
+.civic-run-header .text-mint-300,
+.civic-observatory .text-mint-300 {
+  color: var(--civic-cobalt);
+}
+
+.civic-run-header .citizen-menu a {
+  color: var(--civic-muted);
+}
+
+.civic-run-header .citizen-menu a:hover,
+.civic-run-header .citizen-menu a.is-active {
+  border-color: rgba(36, 87, 214, .28);
+  background: #edf1fa;
+  color: var(--civic-cobalt);
+}
+
+.civic-observatory .text-slate-200,
+.civic-observatory .text-slate-300,
+.civic-observatory .text-slate-400 {
+  color: var(--civic-ink);
+}
+
+.civic-observatory .text-white,
+.civic-observatory .text-slate-100 {
+  color: var(--civic-navy);
+}
+
+.civic-observatory .panel {
+  border-color: var(--civic-rule);
+  border-radius: 8px;
+  background: var(--civic-white);
+  box-shadow: none;
+  color: var(--civic-ink);
+}
+
+.civic-observatory .panel-header {
+  border-bottom-color: var(--civic-rule);
+}
+
+.civic-observatory .eyebrow {
+  color: var(--civic-cobalt);
+}
+
+.civic-observatory [class*="bg-ink-"] {
+  background-color: #edf1ef;
+}
+
+.civic-observatory [class*="border-mint-"] {
+  border-color: var(--civic-rule);
+}
+
+.civic-observatory [class*="text-coral-"] {
+  color: #b62f1e;
+}
+
+.civic-observatory [class*="text-gold-"] {
+  color: var(--civic-warning);
+}
+
+.civic-observatory table {
+  color: var(--civic-ink);
+}
+
+.civic-observatory th {
+  color: var(--civic-muted);
+}
+
+.civic-observatory .data-table th {
+  background: #edf1ef;
+}
+
+.civic-observatory td,
+.civic-observatory tr {
+  border-color: #dbe1e2;
+}
+
+.civic-observatory .recharts-cartesian-grid line {
+  stroke: #d2d9d9;
+}
+
+.civic-observatory .recharts-text {
+  fill: #5d6f81;
+}
+
+@media (max-width: 1240px) {
+  .civic-city__mast {
+    grid-template-columns: minmax(0, 1.15fr) minmax(330px, .85fr);
+  }
+
+  .civic-city__workfield {
+    min-height: 690px;
+  }
+
+  /* Only the width is restated; the field's reserve follows from it. */
+  .civic-city {
+    --civic-lens-w: 310px;
+  }
+
+  .civic-city__controls {
+    grid-template-columns: minmax(0, 1fr) 220px;
+  }
+
+  .civic-city__layers {
+    grid-column: 1 / -1;
+  }
+
+  .civic-city__population {
+    min-width: 0;
+    border-top: 1px solid var(--civic-rule);
+    border-left: 0;
+  }
+
+  .civic-city__active-toggle {
+    grid-column: 1 / -1;
+    min-height: 38px;
+    border-top: 1px solid var(--civic-rule);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 980px) {
+  .civic-city__mast {
+    grid-template-columns: 1fr;
+  }
+
+  .civic-city__heading {
+    clip-path: none;
+  }
+
+  .civic-city__run-state {
+    grid-template-columns: repeat(3, 1fr);
+    padding: .5rem;
+  }
+
+  .civic-city__run-state > div,
+  .civic-city__run-state > div:last-child {
+    grid-column: auto;
+    border-right: 1px solid var(--civic-rule);
+    border-bottom: 0;
+  }
+
+  .civic-city__run-state > div:last-child {
+    border-right: 0;
+  }
+
+  .civic-city__workfield {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .civic-city__atlas {
+    min-height: 620px;
+    border-right: 0;
+    border-bottom: 1px solid var(--civic-navy);
+  }
+
+  .civic-city__map-field {
+    inset: 0;
+  }
+
+  .civic-city__lens {
+    position: relative;
+    inset: auto;
+    width: auto;
+    min-height: 560px;
+    max-height: none;
+    overflow: visible;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .civic-city__mobile-peek {
+    position: absolute;
+    z-index: 12;
+    right: .75rem;
+    bottom: 3.9rem;
+    left: .75rem;
+    display: flex;
+    min-height: 54px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border: 1px solid var(--civic-navy);
+    background: rgba(250, 252, 250, .96);
+    color: var(--civic-navy);
+    padding: .55rem .7rem;
+    box-shadow: 0 10px 28px rgba(18, 35, 63, .16);
+    text-align: left;
+  }
+
+  .civic-city__mobile-peek > span {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+  }
+
+  .civic-city__mobile-peek b,
+  .civic-city__mobile-peek small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .civic-city__mobile-peek b {
+    font-size: .72rem;
+  }
+
+  .civic-city__mobile-peek small {
+    margin-top: .12rem;
+    color: var(--civic-muted);
+    font-size: .625rem;
+  }
+
+  .civic-city__mobile-peek strong {
+    flex: 0 0 auto;
+    color: var(--civic-cobalt);
+    font-size: .625rem;
+  }
+
+  .civic-city__facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .civic-city__facts > div,
+  .civic-city__facts > div:nth-child(2n) {
+    border-right: 1px solid var(--civic-rule);
+    border-bottom: 1px solid var(--civic-rule);
+  }
+
+  .civic-city__facts > div:nth-child(3n) {
+    border-right: 0;
+  }
+
+  .civic-city__facts > div:nth-last-child(-n + 3) {
+    border-bottom: 0;
+  }
+
+  .civic-city__instruments {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .civic-city__instruments > div {
+    border-bottom: 1px solid rgba(250, 252, 250, .22);
+  }
+
+  .civic-city__instruments > div:nth-child(3n) {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .civic-city {
+    border-inline: 0;
+    border-radius: 0;
+  }
+
+  .civic-city__heading {
+    padding: 1.2rem;
+  }
+
+  .civic-city__heading h2 {
+    font-size: clamp(2.2rem, 13vw, 4rem);
+  }
+
+  .civic-city__run-state {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .civic-city__run-state > div:last-child {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--civic-rule);
+  }
+
+  .civic-city__controls {
+    grid-template-columns: 1fr;
+  }
+
+  .civic-city__layers {
+    min-height: 54px;
+  }
+
+  .civic-city__search,
+  .civic-city__population,
+  .civic-city__active-toggle {
+    min-height: 48px;
+    border-top: 1px solid var(--civic-rule);
+    border-left: 0;
+  }
+
+  .civic-city__atlas {
+    min-height: 570px;
+  }
+
+  .civic-city__mobile-peek {
+    right: .6rem;
+    bottom: 3.75rem;
+    left: .6rem;
+  }
+
+  .civic-city__atlas-meta {
+    left: .6rem;
+    right: auto;
+    max-width: calc(100% - 1.2rem);
+  }
+
+  .civic-city__district-label span,
+  .civic-city__firm span,
+  .civic-city__coordinates {
+    display: none;
+  }
+
+  .civic-city__firm {
+    min-width: 25px;
+    width: 25px;
+  }
+
+  .civic-city__legend {
+    right: .6rem;
+    bottom: .6rem;
+    left: .6rem;
+    justify-content: space-between;
+    gap: .35rem;
+  }
+
+  .civic-city__facts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .civic-city__facts > div,
+  .civic-city__facts > div:nth-child(3n) {
+    border-right: 1px solid var(--civic-rule);
+    border-bottom: 1px solid var(--civic-rule);
+  }
+
+  .civic-city__facts > div:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .civic-city__facts > div:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .civic-city__instruments {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .civic-city__instruments > div,
+  .civic-city__instruments > div:nth-child(3n) {
+    border-right: 1px solid rgba(250, 252, 250, .22);
+  }
+
+  .civic-city__instruments > div:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .world-os-shell,
+  .world-os-shell--collapsed {
+    background: var(--ae-bg);
+  }
+
+  .world-os-rail,
+  .world-os-brand {
+    background: var(--ae-bg);
+  }
+
+  .world-os-main {
+    padding-inline: 0;
+  }
+
+  .world-os-main > section:not(.world-os-overview) {
+    padding-inline: .8rem;
+  }
+
+  .civic-observatory > main {
+    padding-inline: 0;
+  }
+
+  .civic-observatory > main > :not(.civic-city) {
+    margin-inline: .8rem;
+  }
+}
+
+@media (max-width: 460px) {
+  .civic-city__run-state {
+    grid-template-columns: 1fr;
+  }
+
+  .civic-city__run-state > div,
+  .civic-city__run-state > div:last-child {
+    grid-column: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--civic-rule);
+    border-top: 0;
+  }
+
+  .civic-city__run-state > div:last-child {
+    border-bottom: 0;
+  }
+
+  .civic-city__atlas {
+    min-height: 520px;
+  }
+
+  .civic-city__agent {
+    width: 24px;
+    height: 24px;
+  }
+
+  .civic-city__agent:hover,
+  .civic-city__agent.is-selected {
+    transform: translate(-50%, -50%) scale(1.27);
+  }
+
+  .civic-city__legend span:last-child {
+    display: none;
+  }
+
+  .civic-city__facts {
+    grid-template-columns: 1fr;
+  }
+
+  .civic-city__facts > div,
+  .civic-city__facts > div:nth-child(2n),
+  .civic-city__facts > div:nth-child(3n) {
+    border-right: 0;
+    border-bottom: 1px solid var(--civic-rule);
+  }
+
+  .civic-city__facts > div:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .civic-city__weather-sweep,
+  .civic-city__agent.has-event::after {
+    animation: none;
+  }
+
+  .civic-city__agent,
+  .civic-city__layers button,
+  .civic-city__population button,
+  .civic-city__cluster {
+    transition: none;
+  }
+}
+
+.world-os-freshness--global,
+.world-os-freshness--workspace {
+  border-color: var(--ae-border-soft);
+  border-radius: var(--ae-radius);
+  background: var(--ae-surface-1);
+  color: var(--ae-text);
+}
+
+.world-os-freshness-copy strong {
+  color: var(--ae-text-hi);
+}
+
+.world-os-freshness-copy small,
+.world-os-freshness-chevron {
+  color: var(--ae-text-3);
+  font-size: var(--ae-fs-6);
+}
+
+.world-os-freshness-details {
+  border-color: var(--ae-border);
+  border-radius: var(--ae-radius);
+  background: var(--ae-surface-1);
+  color: var(--ae-text);
+}
+
+.world-os-freshness-details > p,
+.world-os-freshness-details dt {
+  color: var(--ae-text-3);
+}
+
+.world-os-freshness-details dl div {
+  border-color: var(--ae-border-soft);
+  border-radius: var(--ae-radius-sm);
+  background: var(--ae-surface-2);
+}
+
+.world-os-freshness-details dd {
+  color: var(--ae-text);
+}
+
+.world-os-health--connecting,
+.world-os-health--reconnecting {
+  background: var(--ae-caution);
+  box-shadow: none;
+}
+
+.world-os-health--historical {
+  background: var(--ae-accent);
+  box-shadow: none;
+}
+
+/*
+ * The freshness badge used to fork here: the shell's copy on the token ladder,
+ * the in-workspace copy repainted for paper, and the health dots given a
+ * dark-on-light judgement hue so a 7px dot cleared 2:1 against white. All three
+ * workarounds existed only because the workspace ground differed from the
+ * shell's. It does not any more, so one badge serves both placements.
+ */
+
+.world-os-command-group > header {
+  color: var(--ae-text-3);
+}
+
+.world-os-command-group > header small {
+  color: var(--ae-caution);
+}
+
+.world-os-command-group > button {
+  border-radius: var(--ae-radius);
+  color: var(--ae-text);
+}
+
+.world-os-command-group > button:hover,
+.world-os-command-group > button.active {
+  outline-color: var(--ae-border-soft);
+  background: var(--ae-surface-2);
+}
+
+.world-os-command-status {
+  background: var(--ae-wash-accent);
+  color: var(--ae-accent);
+}
+
+.world-os-command-error {
+  background: var(--ae-wash-neg);
+  color: var(--ae-neg);
+}
+
+/*
+ * WorldMonitor-inspired operations treatment for the World OS map only.
+ *
+ * The map's CHROME — its frame, panels, rules and copy — resolves from tokens,
+ * so the atlas is the same object as the panels above and below it. Its
+ * CARTOGRAPHY does not: districts, river and routes keep a hue-coded palette,
+ * because "which district is this" is a categorical question the ink ladder
+ * cannot answer. Illustration keeps its colours; chrome joins the system.
+ */
+.civic-city--world-os {
+  --ops-bg: var(--ae-inset);
+  --ops-panel: var(--ae-surface-1);
+  --ops-panel-strong: var(--ae-surface-2);
+  --ops-rule: var(--ae-border-soft);
+  --ops-copy: var(--ae-text);
+  --ops-muted: var(--ae-text-2);
+  border-color: var(--ops-rule);
+  background: var(--ops-bg);
+  box-shadow: var(--ae-elev-0);
+}
+
+.civic-city--world-os .civic-city__mast,
+.civic-city--world-os .civic-city__controls,
+.civic-city--world-os .civic-city__run-state,
+.civic-city--world-os .civic-city__lens {
+  border-color: var(--ops-rule);
+  background: var(--ops-panel);
+  color: var(--ops-copy);
+}
+
+.civic-city--world-os .civic-city__heading {
+  background: var(--ae-surface-2);
+}
+
+.civic-city--world-os .civic-city__run-state {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: .7rem .8rem .7rem 1.7rem;
+}
+
+.civic-city--world-os .civic-city__run-state > div,
+.civic-city--world-os .civic-city__run-state > div:last-child {
+  grid-column: auto;
+  border-color: var(--ops-rule);
+}
+
+.civic-city--world-os .civic-city__run-state dt,
+.civic-city--world-os .civic-city__run-state dd,
+.civic-city--world-os .civic-city__run-state small {
+  color: var(--ops-copy);
+}
+
+.civic-city--world-os .civic-city__run-state dd {
+  font-size: .66rem;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.civic-city--world-os .civic-city__run-state dt {
+  color: var(--ops-muted);
+}
+
+.civic-city--world-os .civic-city__controls {
+  background: var(--ae-inset);
+}
+
+.civic-city--world-os .civic-city__layers button,
+.civic-city--world-os .civic-city__population button,
+.civic-city--world-os .civic-city__active-toggle,
+.civic-city--world-os .civic-city__search {
+  border-color: var(--ops-rule);
+  background: var(--ae-surface-1);
+  color: var(--ae-text);
+}
+
+.civic-city--world-os .civic-city__layers button:hover,
+.civic-city--world-os .civic-city__population button:hover {
+  background: var(--ae-surface-2);
+  color: var(--ae-text-hi);
+}
+
+.civic-city--world-os .civic-city__layers button.is-active,
+.civic-city--world-os .civic-city__population button[aria-pressed="true"] {
+  background: var(--ae-surface-3);
+  color: var(--ae-text-hi);
+}
+
+.civic-city--world-os .civic-city__search > span,
+.civic-city--world-os .civic-city__population > span {
+  color: var(--ops-muted);
+}
+
+.civic-city--world-os .civic-city__search input {
+  color: var(--ae-text-hi);
+}
+
+.civic-city--world-os .civic-city__atlas,
+.civic-city--world-os .civic-city__map-field {
+  background: var(--ops-bg);
+}
+
+/* The map sheet is the app's deepest surface, so the atlas reads as an inset
+   plate in the page rather than as a second window with its own night. */
+.civic-city--world-os .civic-city__paper {
+  fill: var(--ae-inset);
+}
+
+.civic-city--world-os .civic-city__grid path {
+  stroke: rgba(103, 166, 199, .18);
+}
+
+.civic-city--world-os .civic-city__district {
+  stroke: rgba(126, 184, 216, .42);
+}
+
+.civic-city--world-os .civic-city__district--institutions { fill: rgba(24, 74, 108, .55); }
+.civic-city--world-os .civic-city__district--communications { fill: rgba(28, 111, 121, .27); }
+.civic-city--world-os .civic-city__district--markets { fill: rgba(28, 87, 158, .3); }
+.civic-city--world-os .civic-city__district--health { fill: rgba(92, 125, 56, .27); }
+.civic-city--world-os .civic-city__district--work { fill: rgba(126, 66, 49, .25); }
+.civic-city--world-os .civic-city__district--commons { fill: rgba(19, 42, 62, .72); }
+
+.civic-city--world-os .civic-city__route,
+.civic-city--world-os .civic-city__contour {
+  stroke: rgba(146, 189, 211, .34);
+}
+
+.civic-city--world-os .civic-city__river {
+  stroke: rgba(38, 166, 189, .72);
+}
+
+/*
+ * The label plate is chrome, so it resolves from tokens like the meta chip and
+ * the legend beside it, while the district FILL underneath keeps its hue code.
+ * Ink is measured against the plate, not against the cartography: --text-hi is
+ * 16.05:1 on --surface-1 and --text-2 is 6.97:1, in both themes.
+ */
+.civic-city--world-os .civic-city__district-label {
+  border-color: var(--ops-rule);
+  background: var(--ae-surface-1);
+}
+
+.civic-city--world-os .civic-city__district-label strong,
+.civic-city--world-os .civic-city__district-label--institutions strong {
+  color: var(--ae-text-hi);
+}
+
+.civic-city--world-os .civic-city__district-label span,
+.civic-city--world-os .civic-city__district-label--institutions span {
+  color: var(--ae-text-2);
+}
+
+.civic-city--world-os .civic-city__atlas-meta,
+.civic-city--world-os .civic-city__legend {
+  border-color: var(--ops-rule);
+  background: var(--ae-surface-1);
+  color: var(--ae-text);
+  backdrop-filter: none;
+}
+
+.civic-city--world-os .civic-city__source {
+  color: var(--ae-text-hi);
+}
+
+.civic-city--world-os .civic-city__firm,
+.civic-city--world-os .civic-city__place span {
+  border-color: var(--ae-border);
+  background: var(--ae-surface-1);
+  color: var(--ae-text);
+}
+
+.civic-city--world-os .civic-city__place i {
+  border-color: var(--ae-accent);
+  background: var(--ae-surface-3);
+}
+
+/*
+ * The rest of the atlas.
+ *
+ * The dark treatment above covered the map plate and its controls; everything
+ * else in this component -- the evidence lens, the identity card, the activity
+ * band, the record, the receipt, the instruments strip -- was still the light
+ * civic document, because this whole variant was dead code until now. The World
+ * workspace asked for variant="world-os-world", which matched no selector, so
+ * the atlas fell back to the light default and nobody saw the gap.
+ *
+ * Three of the civic variables are single-role inside this component, so they
+ * are re-pointed once here instead of being chased through forty rules:
+ * --civic-rule is only ever a line, --civic-muted only ever quiet ink, and
+ * --civic-paper only ever a hover ground. --civic-navy and --civic-white are
+ * NOT re-pointed: navy is ink in eighteen rules, a line in twenty-three and a
+ * fill in seven, so no single value can serve all three. Those are named below.
+ *
+ * The cartography is deliberately left alone. District fills, the river, the
+ * routes and the agent markers keep their hue-coded palette, because "which
+ * district is this" is a categorical question the ink ladder cannot answer.
+ */
+.civic-city--world-os {
+  --civic-rule: var(--ae-border-soft);
+  --civic-muted: var(--ae-text-3);
+  --civic-paper: var(--ae-surface-3);
+  --civic-ink: var(--ae-text);
+  --civic-chartreuse: var(--ae-pos);
+}
+
+/* masthead */
+.civic-city--world-os .civic-city__heading,
+.civic-city--world-os .civic-city__heading h2 {
+  color: var(--ae-text-hi);
+}
+
+.civic-city--world-os .civic-city__heading > p:first-child span {
+  border-left-color: var(--ae-border-soft);
+  color: var(--ae-text-2);
+}
+
+.civic-city--world-os .civic-city__lede {
+  color: var(--ae-text);
+}
+
+/* control band and map surrounds */
+.civic-city--world-os .civic-city__search,
+.civic-city--world-os .civic-city__population > div,
+.civic-city--world-os .civic-city__population button,
+.civic-city--world-os .civic-city__atlas,
+.civic-city--world-os .civic-city__provenance {
+  border-color: var(--ae-border-soft);
+}
+
+.civic-city--world-os .civic-city__population {
+  background: var(--ae-surface-1);
+}
+
+.civic-city--world-os .civic-city__search input::placeholder {
+  color: var(--ae-text-3);
+}
+
+.civic-city--world-os .civic-city__coordinates {
+  color: var(--ae-text-3);
+}
+
+.civic-city--world-os .civic-city__empty {
+  border-color: var(--ae-border-soft);
+  background: var(--ae-surface-1);
+}
+
+.civic-city--world-os .civic-city__empty strong {
+  color: var(--ae-text-hi);
+}
+
+/* A filled accent chip would put white on --ae-accent at 2.4:1, so every
+   primary action in the atlas is a washed chip with accent ink instead --
+   the same shape the command deck already uses. */
+.civic-city--world-os .civic-city__empty button,
+.civic-city--world-os .civic-city__lens-actions a.is-primary {
+  border-color: var(--ae-accent);
+  background: var(--ae-wash-accent);
+  color: var(--ae-accent);
+}
+
+.civic-city--world-os .civic-city__lens-actions a.is-primary:hover {
+  background: var(--ae-surface-3);
+}
+
+/* evidence lens */
+.civic-city--world-os .civic-city__lens {
+  border-color: var(--ae-border-soft);
+  background: var(--ae-surface-1);
+  box-shadow: var(--ae-elev-0);
+}
+
+.civic-city--world-os .civic-city__lens > header,
+.civic-city--world-os .civic-city__identity,
+.civic-city--world-os .civic-city__activity {
+  border-bottom-color: var(--ae-border-soft);
+}
+
+.civic-city--world-os .civic-city__lens > footer {
+  border-top-color: var(--ae-border-soft);
+  color: var(--ae-text-2);
+}
+
+/* The lens eyebrow is the same object as .world-os-kicker, so it reads the same. */
+.civic-city--world-os .civic-city__lens > header p,
+.civic-city--world-os .civic-city__lens-empty > span {
+  color: var(--ae-text-3);
+}
+
+.civic-city--world-os .civic-city__lens-nav {
+  border-color: var(--ae-border-soft);
+}
+
+.civic-city--world-os .civic-city__lens-nav button,
+.civic-city--world-os .civic-city__lens-actions a {
+  border-color: var(--ae-border-soft);
+  background: var(--ae-surface-2);
+  color: var(--ae-text);
+}
+
+.civic-city--world-os .civic-city__lens-nav button + button {
+  border-left-color: var(--ae-border-soft);
+}
+
+.civic-city--world-os .civic-city__lens-empty h3,
+.civic-city__facts > .civic-city__ownership-fact,
+.civic-city__facts > .civic-city__wide-fact {
+  grid-column: 1 / -1;
+}
+
+.civic-city__facts > .civic-city__ownership-fact dd,
+.civic-city__facts > .civic-city__wide-fact dd {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+}
+
+.civic-city--world-os .civic-city__identity h3,
+.civic-city--world-os .civic-city__activity strong,
+.civic-city--world-os .civic-city__activity--event strong {
+  color: var(--ae-text-hi);
+}
+
+.civic-city--world-os .civic-city__avatar {
+  border-color: var(--ae-surface-1);
+  background: var(--ae-surface-3);
+  box-shadow: 0 0 0 1px var(--ae-border);
+  color: var(--ae-text-hi);
+}
+
+.civic-city--world-os .civic-city__identity div > span,
+.civic-city--world-os .civic-city__activity small {
+  color: var(--ae-text-2);
+}
+
+.civic-city--world-os .civic-city__activity {
+  background: var(--ae-surface-2);
+}
+
+/* An event is a washed band, not a solid cobalt one: white on cobalt measured
+   2.4:1 and the two ink tiers under it had no ladder to sit on. */
+.civic-city--world-os .civic-city__activity--event {
+  background: var(--ae-wash-accent);
+  color: var(--ae-text);
+}
+
+.civic-city--world-os .civic-city__activity--event > span,
+.civic-city--world-os .civic-city__activity--event small {
+  color: var(--ae-text-2);
+}
+
+/* record and receipt */
+.civic-city--world-os .civic-city__facts dd,
+.civic-city--world-os .civic-city__record dd,
+.civic-city--world-os .civic-city__receipt p {
+  color: var(--ae-text);
+}
+
+.civic-city--world-os .civic-city__record {
+  background: var(--ae-surface-2);
+}
+
+.civic-city--world-os .civic-city__record dl > div {
+  border-bottom-color: var(--ae-divider);
+}
+
+.civic-city--world-os .civic-city__record > header b,
+.civic-city--world-os .civic-city__receipt p i,
+.civic-city--world-os .civic-city__mobile-peek strong {
+  color: var(--ae-accent);
+}
+
+/* A receipt is a claim about what was committed, so it is fenced in caution. */
+.civic-city--world-os .civic-city__receipt {
+  border-color: var(--ae-caution);
+  background: var(--ae-wash-caution);
+}
+
+/* instruments strip */
+.civic-city--world-os .civic-city__instruments {
+  border-top-color: var(--ae-border-soft);
+  background: var(--ae-surface-2);
+  color: var(--ae-text);
+}
+
+.civic-city--world-os .civic-city__instruments > div {
+  border-right-color: var(--ae-border-soft);
+  border-bottom-color: var(--ae-border-soft);
+}
+
+.civic-city--world-os .civic-city__instruments dt {
+  color: var(--ae-text-3);
+}
+
+.civic-city--world-os .civic-city__instruments small {
+  color: var(--ae-text-2);
+}
+
+.civic-city--world-os .civic-city__mobile-peek {
+  border-color: var(--ae-border-soft);
+  background: var(--ae-surface-1);
+  color: var(--ae-text);
+  box-shadow: var(--ae-elev-0);
+}
+
+/* activity dock */
+.civic-city--world-os .civic-city__activity-dock {
+  border-top-color: var(--ae-border-soft);
+  background: var(--ae-inset);
+  color: var(--ae-text);
+}
+
+.civic-city--world-os .civic-city__activity-dock > header,
+.civic-city--world-os .civic-city__activity-dock-items button {
+  border-color: var(--ae-border-soft);
+}
+
+.civic-city--world-os .civic-city__activity-dock-items button {
+  background: var(--ae-surface-1);
+  color: var(--ae-text);
+}
+
+.civic-city--world-os .civic-city__activity-dock-items button:hover,
+.civic-city--world-os .civic-city__activity-dock-items button:focus-visible {
+  background: var(--ae-surface-2);
+}
+
+.civic-city--world-os .civic-city__activity-dock > header span,
+.civic-city--world-os .civic-city__activity-dock > header small,
+.civic-city--world-os .civic-city__activity-dock-items button small,
+.civic-city--world-os .civic-city__activity-dock-items > p span {
+  color: var(--ae-text-2);
+}
+
+.civic-city__agent.is-thinking::after,
+.civic-city__agent.is-queued::after,
+.civic-city__agent.is-settled::after,
+.civic-city__agent.is-rejected::after {
+  position: absolute;
+  inset: -7px;
+  border: 2px solid #3dd7ee;
+  border-radius: 50%;
+  content: "";
+}
+
+.civic-city__agent.is-thinking::after {
+  box-shadow: 0 0 0 4px rgba(61, 215, 238, .15), 0 0 18px rgba(61, 215, 238, .7);
+  animation: civic-agent-live 1.45s ease-in-out infinite;
+}
+
+.civic-city__agent.is-queued::after {
+  border-color: #f0b34a;
+  border-style: dashed;
+  animation: civic-agent-queued 2.4s linear infinite;
+}
+
+.civic-city__agent.is-settled::after {
+  border-color: #93d45b;
+  box-shadow: 0 0 10px rgba(147, 212, 91, .48);
+}
+
+.civic-city__agent.is-rejected::after {
+  border-color: #f05d57;
+  box-shadow: 0 0 10px rgba(240, 93, 87, .5);
+}
+
+@keyframes civic-agent-live {
+  0%, 100% { opacity: .45; transform: scale(.85); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+@keyframes civic-agent-queued {
+  to { transform: rotate(360deg); }
+}
+
+.civic-city__legend i.is-thinking { border-color: #3dd7ee; background: #3dd7ee; }
+.civic-city__legend i.is-queued { border-color: #f0b34a; background: #f0b34a; }
+.civic-city__legend i.is-settled { border-color: #93d45b; background: #93d45b; }
+.civic-city__legend i.is-rejected { border-color: #f05d57; background: #f05d57; }
+
+.civic-city--world-os .civic-city__lens {
+  box-shadow: var(--ae-elev-0);
+}
+
+.civic-city--world-os .civic-city__lens > header,
+.civic-city--world-os .civic-city__identity,
+.civic-city--world-os .civic-city__facts,
+.civic-city--world-os .civic-city__facts > div,
+.civic-city--world-os .civic-city__record,
+.civic-city--world-os .civic-city__receipt,
+.civic-city--world-os .civic-city__lens footer {
+  border-color: var(--ops-rule);
+  background: var(--ops-panel);
+  color: var(--ops-copy);
+}
+
+.civic-city--world-os .civic-city__identity h3,
+.civic-city--world-os .civic-city__facts dd,
+.civic-city--world-os .civic-city__record dd,
+.civic-city--world-os .civic-city__receipt strong {
+  color: var(--ae-text-hi);
+}
+
+.civic-city--world-os .civic-city__identity p,
+.civic-city--world-os .civic-city__identity div > span,
+.civic-city--world-os .civic-city__facts dt,
+.civic-city--world-os .civic-city__lens footer,
+.civic-city--world-os .civic-city__lens > header span {
+  color: var(--ops-muted);
+}
+
+.civic-city--world-os .civic-city__activity {
+  border-color: var(--ops-rule);
+  background: var(--ops-panel-strong);
+}
+
+.civic-city__activity--thinking { background: #0b5263 !important; }
+.civic-city__activity--queued { background: #4a3817 !important; }
+.civic-city__activity--settled { background: #254a2e !important; }
+.civic-city__activity--rejected { background: #572725 !important; }
+
+.civic-city--world-os .civic-city__activity:is(.civic-city__activity--thinking, .civic-city__activity--queued, .civic-city__activity--settled, .civic-city__activity--rejected) small,
+.civic-city__activity--thinking > span,
+.civic-city__activity--thinking strong,
+.civic-city__activity--thinking small,
+.civic-city__activity--queued > span,
+.civic-city__activity--queued strong,
+.civic-city__activity--queued small,
+.civic-city__activity--settled > span,
+.civic-city__activity--settled strong,
+.civic-city__activity--settled small,
+.civic-city__activity--rejected > span,
+.civic-city__activity--rejected strong,
+.civic-city__activity--rejected small {
+  color: white;
+}
+
+.civic-city__activity-dock {
+  display: grid;
+  grid-template-columns: minmax(190px, .25fr) minmax(0, 1fr);
+  min-height: 92px;
+  border-top: 1px solid var(--ops-rule, var(--civic-navy));
+  background: #07111f;
+  color: #dbe9f3;
+}
+
+.civic-city__activity-dock > header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .45rem;
+  border-right: 1px solid #29445f;
+  padding: .8rem 1rem;
+}
+
+.civic-city__activity-dock > header div {
+  display: flex;
+  flex-direction: column;
+  gap: .18rem;
+}
+
+.civic-city__activity-dock > header span,
+.civic-city__activity-dock > header small {
+  color: #8fa6b8;
+  font: 620 .56rem/1.35 var(--civic-font-label);
+}
+
+.civic-city__activity-dock > header span {
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.civic-city__activity-dock > header strong {
+  font: 680 1.1rem var(--civic-font-display);
+}
+
+.civic-city__activity-dock-items {
+  display: flex;
+  min-width: 0;
+  align-items: stretch;
+  overflow-x: auto;
+}
+
+.civic-city__activity-dock-items button {
+  display: grid;
+  min-width: 170px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .55rem;
+  border: 0;
+  border-right: 1px solid #29445f;
+  background: #0b1929;
+  color: #dbe9f3;
+  padding: .7rem .8rem;
+  text-align: left;
+}
+
+.civic-city__activity-dock-items button:hover,
+.civic-city__activity-dock-items button:focus-visible {
+  background: #132b43;
+}
+
+.civic-city__activity-dock-items button > i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #93d45b;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.civic-city__activity-dock-items button.is-thinking > i { background: #3dd7ee; color: #3dd7ee; }
+.civic-city__activity-dock-items button.is-queued > i { background: #f0b34a; color: #f0b34a; }
+.civic-city__activity-dock-items button.is-rejected > i { background: #f05d57; color: #f05d57; }
+
+.civic-city__activity-dock-items button span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: .18rem;
+}
+
+.civic-city__activity-dock-items button strong,
+.civic-city__activity-dock-items button small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.civic-city__activity-dock-items button strong { font-size: .68rem; }
+.civic-city__activity-dock-items button small { color: #8fa6b8; font-size: .56rem; }
+.civic-city__activity-dock-items button b { color: #3dd7ee; font: 700 .62rem var(--civic-font-label); }
+
+.civic-city__activity-dock-items > p {
+  display: flex;
+  min-width: 320px;
+  flex-direction: column;
+  justify-content: center;
+  gap: .24rem;
+  margin: 0;
+  padding: .8rem 1rem;
+}
+
+.civic-city__activity-dock-items > p strong { font-size: .68rem; }
+.civic-city__activity-dock-items > p span { color: #8fa6b8; font-size: .6rem; }
+
+@media (max-width: 760px) {
+  .civic-city--world-os .civic-city__run-state {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .civic-city__activity-dock {
+    grid-template-columns: 1fr;
+  }
+
+  .civic-city__activity-dock > header {
+    border-right: 0;
+    border-bottom: 1px solid #29445f;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .civic-city__agent.is-thinking::after,
+  .civic-city__agent.is-queued::after {
+    animation: none;
+  }
+}
+
+/* Put the city above supporting tables, with optional agent filters. */
+.world-os-legal-money { margin-top: 1rem; }
+.world-os-legal-money-record { border-top: 1px solid var(--border, #c8d0d3); padding: 1rem 0; }
+.world-os-legal-money-record h4 { margin: 0 0 .75rem; }
+.world-os-legal-money-record dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; margin: 0; }
+.world-os-legal-money-record dt { font-size: .72rem; line-height: 1.4; }
+.world-os-legal-money-record dd { margin: .3rem 0 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .world-os-legal-money-record dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.world-os-world-workspace .civic-city__mast {
+  min-height: 0;
+  grid-template-columns: minmax(180px, .7fr) minmax(0, 3fr);
+}
+.world-os-world-workspace .civic-city__heading { padding: .65rem .8rem; }
+.world-os-world-workspace .civic-city__heading > p { display: none; }
+.world-os-world-workspace .civic-city__heading h2 { margin: 0; font-size: 1.4rem; line-height: 1.2; }
+.world-os-world-workspace .civic-city__run-state { padding: .3rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.world-os-world-workspace .civic-city__run-state > div { padding: .3rem .5rem; }
+.world-os-world-workspace .civic-city__run-state > div:last-child { grid-column: auto; }
+.civic-city .civic-city__controls { display: flex; min-height: 0; flex-wrap: wrap; }
+.civic-city .civic-city__view-toggle { min-width: 220px; }
+.civic-city__filter-panel { flex: 1 1 240px; min-width: 0; }
+.civic-city__filter-panel summary { padding: .9rem .8rem; cursor: pointer; font-size: .8rem; }
+.civic-city__filters { display: flex; flex-wrap: wrap; gap: .4rem; padding: .5rem; }
+.civic-city .civic-city__filters > * { min-width: 0; flex: 1 1 240px; }
+.world-os-world-supplement { margin-top: 1rem; }
+.world-os-household-finances { min-width: 0; padding: 1rem; color: var(--ae-text); }
+.world-os-household-finances > header, .world-os-finance-controls,
+.world-os-household-finances nav { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; }
+.world-os-household-finances > header { justify-content: space-between; }
+.world-os-household-finances h3, .world-os-household-finances h4 { margin: .4rem 0; }
+.world-os-household-finances p { max-width: 78ch; margin: .65rem 0; font-size: .85rem; line-height: 1.5; overflow-wrap: anywhere; }
+.world-os-household-finances button, .world-os-household-finances select {
+  min-height: 44px; padding: .5rem .7rem; border: 1px solid var(--ae-border); background: var(--ae-surface-2); color: var(--ae-text-hi);
+}
+.world-os-household-finances :is(button, select, summary):focus-visible { outline: 3px solid #2457d6; outline-offset: 3px; }
+.world-os-finance-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 1px; background: var(--ae-border-soft); margin: 1rem 0; }
+.world-os-finance-totals > div { padding: .8rem; background: var(--ae-surface-2); min-width: 0; }
+.world-os-household-finances dt { font-size: .76rem; color: var(--ae-text-2); }
+.world-os-household-finances dd { margin: .25rem 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.world-os-cash-inequality { border-left: 4px solid #48aeb0; padding: .6rem 1rem; background: var(--ae-surface-2); }
+.world-os-cash-inequality > strong { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.world-os-finance-instruments { list-style: none; padding: 0; display: grid; gap: .75rem; }
+.world-os-finance-instruments > li { border: 1px solid var(--ae-border-soft); padding: .8rem; min-width: 0; }
+.world-os-finance-instruments > li > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.world-os-finance-instruments > li > div > span { font-size: .75rem; }
+.world-os-finance-instruments dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: .7rem; }
+.world-os-household-finances details { margin-top: 1rem; border-top: 1px solid var(--ae-border-soft); padding-top: .7rem; }
+.world-os-household-finances summary { padding: .5rem 0; cursor: pointer; }
+@media (max-width: 1100px) {
+  .world-os-world-workspace .civic-city__mast { grid-template-columns: 1fr; }
+  .world-os-world-workspace .civic-city__run-state dd { white-space: normal; }
+}
+@media (max-width: 600px) {
+  .world-os-world-workspace .civic-city__run-state { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .civic-city__object-explorer > span:last-child { display: none; }
+}

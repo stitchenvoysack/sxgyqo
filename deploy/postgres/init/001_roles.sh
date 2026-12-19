@@ -1,0 +1,39 @@
+#!/bin/sh
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+set -eu
+
+if [ -z "${APP_DATABASE_PASSWORD:-}" ]; then
+  echo "APP_DATABASE_PASSWORD is required" >&2
+  exit 1
+fi
+if [ -z "${SUPERVISOR_DATABASE_PASSWORD:-}" ]; then
+  echo "SUPERVISOR_DATABASE_PASSWORD is required" >&2
+  exit 1
+fi
+
+psql --set=ON_ERROR_STOP=1 \
+  --username "$POSTGRES_USER" \
+  --dbname "$POSTGRES_DB" \
+<<'SQL'
+\getenv app_password APP_DATABASE_PASSWORD
+\getenv supervisor_password SUPERVISOR_DATABASE_PASSWORD
+SELECT format(
+  'CREATE ROLE agent_economy_app LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS',
+  :'app_password'
+)
+WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'agent_economy_app')
+\gexec
+
+ALTER ROLE agent_economy_app
+  NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;
+
+SELECT format(
+  'CREATE ROLE agent_economy_supervisor LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS',
+  :'supervisor_password'
+)
+WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'agent_economy_supervisor')
+\gexec
+
+ALTER ROLE agent_economy_supervisor
+  NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;
+SQL

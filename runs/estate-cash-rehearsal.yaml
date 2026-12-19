@@ -1,0 +1,4 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+extends: daily-time-rehearsal.yaml
+engine_semantics_version: 19
+checkpoint_every: 0

@@ -1,0 +1,147 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# Manyworld — Venice AI Multi-Model Cognitive Stratification Profile
+#
+# Runs three Venice AI models head-to-head inside Foundersburg (Semantics 29):
+#   - local   (base cohort, 50%): qwen-4-35b-a3b            ($0.04 / $0.30 per 1M)
+#   - flash   (mid cohort,  35%): minimax-m3-1-flash        ($0.15 / $0.60 per 1M)
+#   - premium (top cohort,  15%): deepseek-v4-1-flash-1214  ($0.15 / $0.60 per 1M)
+#
+# You can swap any tier to `deepseek-v4-1-flash-uncensored` ($0.33 / $1.32) as well.
+#
+# Setup:
+#   Add `VENICE_API_KEY=...` to `.env` (from venice.ai/settings/api).
+#
+# Run:
+#   python -m arena up --config runs/venice-multi-model.yaml --models venice-multi --port 8091
+#   python run.py --config runs/venice-multi-model.yaml --ticks 30 --serve --approve-live-inference
+extends: founding-town.yaml
+
+budget:
+  cap_usd: 15.0
+  oracle_reserve_usd: 1.5
+  report_reserve_usd: 0.25
+  conversation_pairs: 2
+  thresholds: [0.60, 0.80, 0.95]
+
+conversations:
+  turns: 2
+
+behavior:
+  act_every: 4
+  institutional_act_every: 3
+
+central_bank:
+  meeting_interval_ticks: 10
+
+lod_minds:
+  enabled: true
+  review_interval_ticks: 14
+
+cognition:
+  duration_ticks: 3650
+  stratify_cohorts: true
+
+political_model:
+  house_election_interval_ticks: 30
+  executive_election_interval_ticks: 60
+
+firms:
+  pay_interval_ticks: 15
+  sector_output_per_worker:
+    food: 8
+
+exchange:
+  order_ttl_ticks: 6
+
+education:
+  schools:
+    - school_key: foundersburg-university
+      firm_id: 10
+      curriculum_key: major_finance
+      version: 1
+      skill_key: finance
+      session_minutes: 60
+      required_minutes: 180
+      xp_numerator: 1
+      xp_denominator: 4
+      min_teacher_level: 0
+      learners_per_teacher: 6
+      seats: 12
+      fee_per_session_cents: 500
+      first_tick: 1
+      last_tick: 90
+
+llm:
+  concurrency: 20
+  max_in_flight: 20
+  logical_deadline_s: 180
+  provider_retries: 2
+  institutional_role_purposes: true
+  background_flash_purposes: []
+  decision_max_tokens: 2400
+  conversation_max_tokens: 1000
+  reporter_max_tokens: 1800
+  newsroom_max_tokens: 1600
+  persona_max_tokens: 1200
+  memory_max_tokens: 1000
+  require_preflight_live: false
+  providers:
+    venice:
+      kind: openai_compat
+      base_url: https://api.venice.ai/api/v1
+      api_key_env: VENICE_API_KEY
+      prompt_cache_mode: provider_automatic
+      concurrency: 10
+      timeout_s: 60
+      healthcheck_path: /models
+      request_defaults:
+        stream: false
+        temperature: 0.2
+        venice_parameters:
+          include_venice_system_prompt: false
+          disable_thinking: true
+    venice_plain:
+      kind: openai_compat
+      base_url: https://api.venice.ai/api/v1
+      api_key_env: VENICE_API_KEY
+      prompt_cache_mode: provider_automatic
+      concurrency: 10
+      timeout_s: 60
+      healthcheck_path: /models
+      send_response_format: false
+      request_defaults:
+        stream: false
+        temperature: 0.2
+        reasoning_effort: low
+        venice_parameters:
+          include_venice_system_prompt: false
+    venice_reasoning:
+      kind: openai_compat
+      base_url: https://api.venice.ai/api/v1
+      api_key_env: VENICE_API_KEY
+      prompt_cache_mode: provider_automatic
+      concurrency: 10
+      timeout_s: 60
+      healthcheck_path: /models
+      request_defaults:
+        stream: false
+        temperature: 0.2
+        reasoning_effort: low
+        venice_parameters:
+          include_venice_system_prompt: false
+  default_route: {provider: venice, model: qwen-4-35b-a3b}
+  tier_routes:
+    local:   {provider: venice, model: qwen-4-35b-a3b}
+    flash:
+      primary:  {provider: venice_plain, model: minimax-m3-1-flash}
+      fallback: {provider: venice_reasoning, model: deepseek-v4-1-flash-1214}
+    premium: {provider: venice_reasoning, model: deepseek-v4-1-flash-1214}
+  routes: {}
+  pricing:
+    "qwen-4-35b-a3b": {in: 0.04, out: 0.30, cache: 0.04}
+    "minimax-m3-1-flash": {in: 0.15, out: 0.60, cache: 0.015}
+    "deepseek-v4-1-flash-1214": {in: 0.15, out: 0.60, cache: 0.0075}
+    "deepseek-v4-1-flash-uncensored": {in: 0.33, out: 1.32, cache: 0.00825}
+
+checkpoint_every: 10
+speed_delay_s: 0.0

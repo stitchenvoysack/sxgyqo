@@ -1,0 +1,74 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Local Ollama profile powered by Thinking Machines Lab's Inkling 2 Mini.
+#
+# Extends runs/flagship-unsealing.yaml (60 living citizens, 3D Civic City,
+# 3-day Unsealing Vault, Day 6 Bank 1 solvency rumor, Pay-to-Think compute)
+# and routes persona enrichment + key institutional seats to local Ollama
+# running on port 11435 (`manyworld-ollama`, Ollama >= 0.40.18), keeping
+# everyday citizens scripted for realistic 360-day desktop runtimes ($0 API cost).
+#
+# Preflight and run:
+#   python run.py --config runs/local-inkling-360d.yaml --preflight-live
+#   python run.py --config runs/local-inkling-360d.yaml --ticks 360 --approve-live-inference
+extends: flagship-unsealing.yaml
+
+budget:
+  cap_usd: 0.01
+  oracle_reserve_usd: 0.0
+  report_reserve_usd: 0.0
+  conversation_pairs: 2
+
+llm:
+  # Single local concurrency avoids parallel KV-cache spills on an 11 GB desktop GPU.
+  concurrency: 1
+  max_in_flight: 1
+  provider_retries: 1
+  rate_limit_backoff_s: [2, 5, 10]
+  persona_max_tokens: 700
+  decision_max_tokens: 1200
+  providers:
+    ollama_local:
+      kind: openai_compat
+      base_url: http://127.0.0.1:11435/v1
+      auth: none
+      concurrency: 1
+      prompt_cache_mode: "off"
+      timeout_s: 600
+      healthcheck_path: /models
+      preflight_max_tokens: 1024
+      max_tokens_field: max_tokens
+      request_defaults:
+        stream: false
+        temperature: 0.2
+        reasoning_effort: minimal
+  default_route: {provider: scripted, model: scripted}
+  decision_policy:
+    skip_routed_live_purposes: true
+  routes:
+    persona:        {provider: ollama_local, model: "inkling-2-mini:latest"}
+    central_banker: {provider: ollama_local, model: "inkling-2-mini:latest"}
+    credit_officer: {provider: ollama_local, model: "inkling-2-mini:latest"}
+    vc_partner:     {provider: ollama_local, model: "inkling-2-mini:latest"}
+    lawyer:           {provider: ollama_local, model: "inkling-2-mini:latest"}
+    oracle:           {provider: ollama_local, model: "inkling-2-mini:latest"}
+    report_narrative: {provider: ollama_local, model: "inkling-2-mini:latest"}
+  pricing:
+    "inkling-2-mini:latest": {in: 0.0, out: 0.0, cache: 0.0}
+
+# Monthly institutional cadence keeps 360-day local CPU/GPU runs practical (~60
+# inkling-2-mini calls, ~3.5 hours on a 32-core workstation) while emergency
+# central-bank liquidity wakeups still fire immediately when needed.
+behavior:
+  institutional_act_every: 30
+
+central_bank:
+  meeting_interval_ticks: 30
+
+reports:
+  narrative_max_tokens: 900
+  narrative_timeout_s: 300
+
+# Monthly rolling checkpoints keep disk bounded over 360-day runs while remaining resumable.
+checkpoint_every: 30
+checkpoint_keep_last: 4
+speed_delay_s: 0.0

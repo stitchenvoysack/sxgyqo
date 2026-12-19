@@ -1,0 +1,148 @@
+{
+  "asset": "agent-economy-hero.png",
+  "purpose": "README concept illustration",
+  "source": "ChatGPT image generation (built-in image_gen)",
+  "generated_on": "2026-09-16",
+  "sha256": "084fd76e1843be7f96f7814f88d571e43fd5e400f9efb8b6f6dcbb4b002411cd",
+  "prompt_summary": "Isometric miniature economic society on midnight navy: homes, two banks, civic hall, workshops, market square and citizens; amber and teal connections fade into blueprint lines. No text, logos or UI.",
+  "representation": "Concept artwork, not a screenshot, measured outcome or simulation geometry",
+  "processing": "Original generated PNG copied unchanged",
+  "application_screenshots": [
+    {
+      "asset": "manyworld-city.png",
+      "purpose": "Manyworld README application screenshot (3D Living City)",
+      "captured_on": "2026-10-04",
+      "source": "Local production dashboard captured with Playwright Chromium",
+      "profile": "runs/simcity.yaml",
+      "run_id": "7567b9b6d3",
+      "tick": 0,
+      "agents": 300,
+      "provider_calls": 0,
+      "sha256": "76320c77c29a7377b99daa2b2a8e54abd7afeb17348e0f9be30f8af57c775d8b",
+      "representation": "Actual experimental 3D viewer and recorded activity; buildings, roads, housing scenery and marker offsets include illustrative geometry",
+      "processing": "Unedited 1600 by 1000 browser screenshot"
+    },
+    {
+      "asset": "unsealing-vault.png",
+      "purpose": "Manyworld README application screenshot (The Unsealing Vault)",
+      "captured_on": "2026-12-04",
+      "source": "Local production dashboard captured with Playwright Chromium",
+      "profile": "runs/flagship-unsealing.yaml",
+      "run_id": "5a3de90b06",
+      "tick": 10,
+      "provider_calls": 0,
+      "sha256": "4275ae518c1a9f1f674a73a30ecb0dd801762e8885bc6f07a54e66051be56ad2",
+      "representation": "Actual observer-only Unsealing Vault view showing delayed-disclosure private backchannels and recorded causal receipts",
+      "processing": "Unedited browser screenshot"
+    },
+    {
+      "asset": "multiverse-diff.png",
+      "purpose": "Manyworld README application screenshot (Multiverse Fork & Split-Timeline Diff)",
+      "captured_on": "2026-12-04",
+      "source": "Local production dashboard captured with Playwright Chromium",
+      "profile": "runs/flagship-unsealing.yaml",
+      "run_id": "439140dbdf",
+      "tick": 6,
+      "provider_calls": 0,
+      "sha256": "dc27e7006c076d29d0ec5b0c148c4cbd28189c645e2fd62a12c927f35655b205",
+      "representation": "Actual Multiverse workspace showing non-destructive checkpoint branching and aligned split-timeline macro diff",
+      "processing": "Unedited browser screenshot"
+    }
+  ],
+  "public_introduction": {
+    "date": "2026-12-22",
+    "paths": "Relative to the repository root",
+    "artwork": {
+      "generator": "ChatGPT built-in imagegen",
+      "representation": "Illustrated setting and fictional citizens. The banking choices in the tour are fixed examples.",
+      "images": [
+        {
+          "path": "dashboard/src/intro/harbor.webp",
+          "sha256": "640eb99ce777a62dab45870a1a7af492b0d3377b6142924df2bdd04c9f941e20",
+          "processing": "1774 × 887 WebP, quality 89",
+          "prompt": "Use case: illustration-story. Asset type: original panoramic hero illustration for Manyworld, a simulated city. Make a beautiful, exceptionally polished, wide landscape 2:1 aerial panorama, edge-to-edge ART ONLY. A thriving, slightly idealized sunlit coastal city on the RIGHT side of a calm blue bay, viewed from high above at a three-quarter angle. Sophisticated hand-painted animation-background art meets finely detailed architectural travel poster illustration, confident sharp silhouettes, warm ivory sunlit planes, cool blue-violet cast shadows, delicate ink linework, crisp little windows, extremely fine analog paper grain. Luxurious art direction. Luminous morning light. Deep cobalt, sky blue, soft misty powder blue, turquoise water, warm coral-orange tiled roofs, fresh leafy green trees and white masonry. \nComposition is critical: On the right half a layered, detailed miniature metropolis on a lush hilly peninsula comes forward out of distant hazy teal mountains. A cluster of striking, elegant, modern blue glass towers of varied heights crowns the skyline around x=75%, reaching near the top quarter. Mid-right below them a handsome neoclassical white civic bank with a distinctive copper-green dome, sunlit steps and columns is surrounded by little streets, trees, rows of cream townhouses and shops, bright terracotta roofs, a harbor promenade with a clock tower, and small red-sailed and white boats. A graceful iconic vermilion suspension bridge extends in from the far right over the inlet. Foreground bottom right is close-up waterfront buildings, lush parks, small winding streets with tiny cars and people, detailed piers, quays, reflections. Layered depth and perspective. This is a continuous landscape spilling out past the bottom and right edges, no floating platform, no cutout.\nThe LEFT 42% is very airy near-white powder sky and soft misty pale water, deliberately empty for later typography, blending naturally and seamlessly with the detailed city on the right. No foreground buildings on left. A few distant sails and some sparkling blue water at the very bottom left only. Distant mountains fade into atmospheric haze. Wispy painterly cumulus clouds and a few tiny gull silhouettes in the blue above the skyline. Keep all important buildings to the right. Desirable real architecture in a cohesive inviting imaginary city, readable light and shadow, clean forms. Exclusively illustration. NO text anywhere, no logos, no typography, no signs, no labels, no overlays, no symbols, no borders, no UI, no vignette, no map pins. No photorealism, no sci-fi, no neon."
+        },
+        {
+          "path": "dashboard/src/intro/harbor-night.webp",
+          "sha256": "92314bf7c0310625f3d0e5113fa69982a645e3245826e2fc3ed5a2964b6e4ac6",
+          "reference": "dashboard/src/intro/harbor.webp",
+          "processing": "Lighting edit of the original day panorama, 1774 × 887 WebP, quality 89",
+          "prompt": "Use case: lighting-weather. Asset type: alternate nighttime version of the same interactive city illustration for Manyworld. Edit the supplied city panorama ONLY to change lighting and time of day. Match EXACTLY the original panoramic 2:1 framing, positions, composition, crop, scale, skyline, buildings, boats, trees, hills, shoreline, and beautiful tactile hand-painted animation-background travel-poster illustration style. The bank dome, sailboat, shops, clock tower, bridge and skyscrapers MUST stay in the identical places so interactive markers line up. Change this into a magical luminous deep-blue evening just after sunset. Very rich blue, indigo and midnight blue gradients with a narrow warm coral afterglow on the horizon behind the mountain ridge, ambient saturated blues reflected in beautiful water, little pools of glowing golden window lights in the office towers, warm shop windows, streetlights at the waterfront and within the residential neighborhoods, bronze-lit dome, vermilion bridge with string lights. Tiny stars high to the right only. Dark deep navy (#091a34) empty sky and shadow water throughout the LEFT 40% kept free and quiet to overlay white type later. Keep tonal variety and legibility in the architecture on the right. Gallery-worthy classic painted nightscape. No visible moon or sun, no new objects, no new buildings, no logos, no writing, no text, no labels, no UI."
+        },
+        {
+          "path": "dashboard/src/intro/citizens.webp",
+          "sha256": "1a5d16392ea94055c7503dc78d9aa2d75b494517559f8d1be11ca1d58b8a3c0c",
+          "processing": "Three portraits resized together to 768 × 256 WebP, quality 90",
+          "prompt": "Use case: illustration-story. Asset type: a precision SPRITE SHEET of THREE portrait avatars for the citizens of a coastal town in an interactive illustrated city simulator. Make a 3:1 horizontal banner, exactly THREE equal edge-to-edge SQUARE tiles horizontally touching with NO gaps and no borders, all squares the same size. Each square is filled with a different SOLID pastel background color, no pattern. One single charming, intelligent adult bust portrait per tile, large and centered. Crisp, sophisticated hand-painted character illustration with subtly textured gouache, clean expressive ink outlines, midcentury editorial graphic novel and beautiful hand-drawn animation background art. Clean shapes, very readable as 48px icons. They are believable real people with distinct personalities, subtle smiles, strong unique silhouettes, high contrast against background. Not 3D. No exaggerated chibi proportions. Warm morning light on their cheeks.\nLEFT SQUARE CENTERED at x=1/6, on solid light apricot background: a young adult East Asian woman baker with a dark black high bun, short parted bangs, cream blouse and dark blue apron straps. Relaxed smile in 3/4 facing slightly right.\nMIDDLE SQUARE CENTERED at x=1/2, on solid pale sky blue background: a mid-30s man with olive-brown skin, short dark softly wavy hair, neat short dark beard, off-white shirt and navy jacket, in 3/4 facing slightly left.\nRIGHT SQUARE CENTERED at x=5/6, on solid mint-turquoise background: a Black woman journalist with beautiful medium length dark curly hair, subtle round glasses, saffron yellow collared jacket, in 3/4 facing slightly left.\nCenter each FACE and ALL HAIR inside its square with consistent head scale and eye level, crop at shoulders. Hair should have about 8% space above the head. Make the full canvas three adjacent equal square tiles, each with only one centered head and shoulders; clean precise vertical color divisions at exactly 1/3 and 2/3 across. No words, letters, captions, gradients in the background, frames, circles, stamps, or logos."
+        }
+      ],
+      "mobile_panoramas": {
+        "processing": "Day and night originals resized to 1120 × 560 WebP, quality 79",
+        "images": [
+          {
+            "path": "dashboard/src/intro/harbor-mobile.webp",
+            "sha256": "336371f4b4fd106752e79f8cb9684e5a7257a2f8f73d61800e6b83ca241cb22d"
+          },
+          {
+            "path": "dashboard/src/intro/harbor-night-mobile.webp",
+            "sha256": "49834a87c3d4fd625bef1d643d41a3674a0fc5ec181df9783dd4efad90c16823"
+          }
+        ]
+      },
+      "readme_banners": {
+        "processing": "Chromium render of the artwork with HTML title, brand mark and portrait pins. 1600 × 540 WebP, quality 92.",
+        "images": [
+          {
+            "path": "docs/images/readme/manyworld-day.webp",
+            "sha256": "3aff0de10ebd4be25d88ec74d6f6d3f08ffe4aece20c44e7012583eab9733abb"
+          },
+          {
+            "path": "docs/images/readme/manyworld-night.webp",
+            "sha256": "38a70c728124c6b658b4a25bc35b27a152455b576891ab4a7c9a71054e9f097c"
+          }
+        ]
+      },
+      "typography": [
+        {
+          "family": "DM Sans",
+          "source": "https://fontsource.org/fonts/dm-sans",
+          "font": "@fontsource-variable/dm-sans@5.3.1, Latin weight axis, normal",
+          "license": "dashboard/public/intro/DM-Sans-OFL.txt"
+        },
+        {
+          "family": "Newsreader",
+          "source": "https://fontsource.org/fonts/newsreader",
+          "font": "@fontsource-variable/newsreader@5.3.1, Latin weight axis, italic",
+          "license": "dashboard/public/intro/Newsreader-OFL.txt"
+        }
+      ]
+    },
+    "application_screenshots": {
+      "source": "Local production dashboard captured with Playwright Chromium",
+      "revision": "07c02c9196c142463ba134cbea4e2aa852628279",
+      "profile": "runs/flagship-unsealing.yaml",
+      "run_id": "cf79bf09fb",
+      "tick": 6,
+      "agents": 60,
+      "external_provider_calls": 0,
+      "processing": "Unedited 1600 × 1000 browser screenshots, encoded as lossless WebP",
+      "images": [
+        {
+          "path": "dashboard/public/intro/district.webp",
+          "sha256": "6eed08ddda0e476b6d529ca86fbe4524de05bf19de05b4abbc36f8c19c1efd86",
+          "view": "Experimental 3D district with Governor Vale selected. Streets and building geometry are illustrative."
+        },
+        {
+          "path": "dashboard/public/intro/vault.webp",
+          "sha256": "bf004533863679df65a09c9271e83223726fffb1bd0fb1c31c8391be650c6873",
+          "view": "Conversations & news and the observer’s Unsealing Vault."
+        },
+        {
+          "path": "dashboard/public/intro/compare.webp",
+          "sha256": "1a6a3ced0de87348006fc29c39b181e5c1f8c668cb76a1b79bd8f3255a9f8f97",
+          "view": "Multiverse at the day 6 checkpoint. A policy choice is available. This image shows no experiment result."
+        }
+      ]
+    }
+  }
+}

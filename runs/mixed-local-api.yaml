@@ -1,0 +1,76 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# Mixed Local + API profile combining local Ollama (Inkling 2 Mini), OpenAI,
+# and Anthropic (Claude) with a strict $5.00 hard spend cap.
+#
+# Swap the placeholder OpenAI and Claude model IDs below to whichever exact
+# models you want to test, add OPENAI_API_KEY and ANTHROPIC_API_KEY to .env,
+# then preflight before running:
+#   python run.py --config runs/mixed-local-api.yaml --preflight-live
+#   python run.py --config runs/mixed-local-api.yaml --approve-live-inference --serve --port 8011
+extends: flagship-unsealing.yaml
+
+budget:
+  cap_usd: 5.0
+  oracle_reserve_usd: 0.25
+  report_reserve_usd: 0.0
+  conversation_pairs: 2
+
+llm:
+  concurrency: 3
+  provider_retries: 1
+  rate_limit_backoff_s: [5, 15, 30]
+  persona_max_tokens: 700
+  decision_max_tokens: 1200
+  providers:
+    ollama_local:
+      kind: openai_compat
+      base_url: http://127.0.0.1:11435/v1
+      auth: none
+      concurrency: 1
+      prompt_cache_mode: "off"
+      timeout_s: 600
+      healthcheck_path: /models
+      preflight_max_tokens: 1024
+      max_tokens_field: max_tokens
+      request_defaults:
+        stream: false
+        temperature: 0.2
+        reasoning_effort: minimal
+    openai:
+      kind: openai_compat
+      base_url: https://api.openai.com/v1
+      api_key_env: OPENAI_API_KEY
+      concurrency: 4
+      prompt_cache_mode: openai_key
+      timeout_s: 90
+      healthcheck_path: /models
+      max_tokens_field: max_completion_tokens
+      request_defaults:
+        stream: false
+    anthropic:
+      kind: anthropic
+      base_url: https://api.anthropic.com
+      api_key_env: ANTHROPIC_API_KEY
+      concurrency: 4
+      prompt_cache_mode: anthropic_ephemeral
+      timeout_s: 90
+  # Keep everyday citizens scripted (or change default_route to ollama_local for all-LLM citizens).
+  default_route: {provider: scripted, model: scripted}
+  decision_policy:
+    skip_routed_live_purposes: true
+  routes:
+    persona:        {provider: ollama_local, model: "inkling-2-mini:latest"}
+    credit_officer: {provider: ollama_local, model: "inkling-2-mini:latest"}
+    vc_partner:     {provider: openai, model: "gpt-4o-mini"}
+    lawyer:         {provider: openai, model: "gpt-4o-mini"}
+    central_banker:   {provider: anthropic, model: "claude-sonnet-4-6"}
+    oracle:           {provider: anthropic, model: "claude-sonnet-4-6"}
+    report_narrative: {provider: anthropic, model: "claude-sonnet-4-6"}
+  pricing:
+    "inkling-2-mini:latest": {in: 0.0, out: 0.0, cache: 0.0}
+    "gpt-4o-mini":           {in: 0.15, out: 0.60, cache: 0.075}
+    "claude-sonnet-4-6":     {in: 3.00, out: 15.00, cache: 0.30}
+
+checkpoint_every: 10
+checkpoint_keep_last: 4
+speed_delay_s: 0.0

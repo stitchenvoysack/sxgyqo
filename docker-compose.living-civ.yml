@@ -1,0 +1,86 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# One-command Living Civilization stack (Manyworld Foundersburg + optional Ollama sidecar)
+#
+# Quickstart (free scripted default — boots in seconds, zero API keys):
+#   docker compose -f docker-compose.living-civ.yml up --build
+#
+# Local Ollama models (pulls/serves Ollama alongside Manyworld; pull once on first boot):
+#   MANYWORLD_MODELS=local OLLAMA_MODEL=qwen3.5:9b \
+#     docker compose -f docker-compose.living-civ.yml --profile local up --build
+#   docker compose -f docker-compose.living-civ.yml --profile local exec ollama ollama pull qwen3.5:9b
+#
+# Mixed Cognitive Stratification (Ollama local + DeepSeek flash + OpenAI premium):
+#   MANYWORLD_MODELS=mixed DEEPSEEK_API_KEY=... OPENAI_API_KEY=... \
+#     docker compose -f docker-compose.living-civ.yml --profile local up --build
+
+services:
+  manyworld:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    entrypoint: ["python", "-m", "arena"]
+    command:
+      - up
+      - --citizens
+      - "${MANYWORLD_CITIZENS:-75}"
+      - --models
+      - "${MANYWORLD_MODELS:-scripted}"
+      - --model-mode
+      - "${MANYWORLD_MODEL_MODE:-cohort}"
+      - --local-model
+      - "${OLLAMA_MODEL:-qwen3.5:9b}"
+      - --flash-model
+      - "${FLASH_MODEL:-deepseek-chat}"
+      - --premium-model
+      - "${PREMIUM_MODEL:-gpt-4o}"
+      - --venice-model
+      - "${VENICE_MODEL:-deepseek-v4-1-flash-uncensored}"
+      - --ollama-url
+      - "${OLLAMA_BASE_URL:-http://ollama:11434/v1}"
+      - --data-dir
+      - /var/lib/agent-economy/runs
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --invite
+      - --invite-uses
+      - "${MANYWORLD_INVITE_USES:-10}"
+    ports:
+      - "${MANYWORLD_PORT:-8000}:8000"
+    environment:
+      OLLAMA_BASE_URL: "${OLLAMA_BASE_URL:-http://ollama:11434/v1}"
+      OLLAMA_API_KEY: "${OLLAMA_API_KEY:-ollama}"
+      DEEPSEEK_API_KEY: "${DEEPSEEK_API_KEY:-}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      VENICE_API_KEY: "${VENICE_API_KEY:-}"
+    volumes:
+      - manyworld-runs:/var/lib/agent-economy/runs
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=3).read()"
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 20s
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["local", "mixed"]
+    ports:
+      - "127.0.0.1:${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+volumes:
+  manyworld-runs:
+  ollama-models:

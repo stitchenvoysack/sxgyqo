@@ -1,0 +1,4 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# Fresh provider-free native world with optional live Hermes citizens.
+extends: hermes-local.yaml
+frontier: {version: 1, activation_tick: 0}
