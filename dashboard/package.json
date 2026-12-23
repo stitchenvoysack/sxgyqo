@@ -19,14 +19,14 @@
     "react-dom": "19.3.0",
     "react-router": "8.5.3",
     "recharts": "3.10.1",
-    "three": "0.186.1"
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.1",
     "@tailwindcss/vite": "4.3.3",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
-    "@types/three": "0.183.1",
+    "@types/three": "0.187.0",
     "@vitejs/plugin-react": "6.3.1",
     "tailwindcss": "4.3.3",
     "typescript": "^7.0.2",
