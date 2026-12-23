@@ -33,7 +33,7 @@ hosted = [
     "prometheus-client>=0.21,<1",
 ]
 research = [
-    "duckdb>=1.1,<2",
+    "duckdb>=1.1,<3",
     "pandas>=2.3.3,<4",
 ]
 dev = [
